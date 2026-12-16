@@ -1498,7 +1498,7 @@ class PlayerMixin(object):
             # proven flags=0 + CENTERED call, just at WINDOW_WIDTH/HEIGHT
             # so big panels keep the full-screen canvas).
             self.window = SDL_CreateWindow(
-                b"PilasTube", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+                b"QWER TUBE", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                 WINDOW_WIDTH, WINDOW_HEIGHT, 0)
             self.renderer = SDL_CreateRenderer(
                 self.window, -1,

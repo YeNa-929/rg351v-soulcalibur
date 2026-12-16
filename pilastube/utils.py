@@ -810,7 +810,7 @@ except Exception:
     pass
 
 
-APP_TITLE = "PilasTube"
+APP_TITLE = "QWER TUBE"
 
 
 APP_VERSION = YX.APP_VERSION
@@ -825,51 +825,51 @@ class Palette(object):
 
 
 THEMES = {
-    "Dark": Palette({
-        "BG_PRIMARY": (13, 14, 18),
-        "BG_SECONDARY": (25, 25, 25),
-        "BG_TERTIARY": (35, 35, 35),
-        "YT_RED": (255, 77, 151),
-        "TEXT_PRIMARY": (255, 255, 255),
-        "TEXT_SECONDARY": (212, 215, 224),
-        "TEXT_TERTIARY": (157, 161, 173),
-        "CARD_BG": (26, 28, 35),
-        "CARD_SELECTED": (49, 53, 65),
-        "NAV_BG": (20, 20, 20),
+    "GEN TUBE": Palette({
+        "BG_PRIMARY": (27, 10, 35),
+        "BG_SECONDARY": (19, 9, 28),
+        "BG_TERTIARY": (54, 37, 71),
+        "YT_RED": (255, 218, 51),
+        "TEXT_PRIMARY": (255, 249, 255),
+        "TEXT_SECONDARY": (239, 230, 248),
+        "TEXT_TERTIARY": (204, 185, 222),
+        "CARD_BG": (44, 34, 61),
+        "CARD_SELECTED": (57, 44, 76),
+        "NAV_BG": (24, 11, 33),
         "NAV_ACTIVE": (255, 255, 255),
         "NAV_INACTIVE": (157, 161, 173),
         "STATUS_LOADING": (255, 204, 0),
         "STATUS_ERROR": (255, 70, 70),
         "STATUS_SUCCESS": (70, 255, 70),
-        "DIVIDER": (131, 61, 97),
+        "DIVIDER": (191, 125, 226),
         "THUMB_BG": (40, 40, 40),
-        "PROGRESS_BG": (60, 60, 60),
+        "PROGRESS_BG": (91, 62, 112),
         "BADGE_LIVE": (220, 30, 30),
         "BADGE_NEW": (255, 120, 0),
         "OVERLAY": (0, 0, 0, 235),
     }),
-    "OLED": Palette({
-        "BG_PRIMARY": (0, 0, 0),
-        "BG_SECONDARY": (10, 10, 10),
-        "BG_TERTIARY": (18, 18, 18),
-        "YT_RED": (255, 77, 151),
-        "TEXT_PRIMARY": (255, 255, 255),
-        "TEXT_SECONDARY": (168, 168, 168),
-        "TEXT_TERTIARY": (96, 96, 96),
-        "CARD_BG": (12, 12, 12),
-        "CARD_SELECTED": (34, 34, 34),
-        "NAV_BG": (6, 6, 6),
+    "WIGE TUBE": Palette({
+        "BG_PRIMARY": (5, 23, 25),
+        "BG_SECONDARY": (7, 32, 34),
+        "BG_TERTIARY": (22, 60, 61),
+        "YT_RED": (199, 250, 66),
+        "TEXT_PRIMARY": (241, 255, 250),
+        "TEXT_SECONDARY": (216, 244, 237),
+        "TEXT_TERTIARY": (161, 206, 199),
+        "CARD_BG": (13, 44, 46),
+        "CARD_SELECTED": (16, 72, 69),
+        "NAV_BG": (6, 26, 29),
         "NAV_ACTIVE": (255, 255, 255),
-        "NAV_INACTIVE": (96, 96, 96),
+        "NAV_INACTIVE": (157, 161, 173),
         "STATUS_LOADING": (255, 204, 0),
         "STATUS_ERROR": (255, 70, 70),
         "STATUS_SUCCESS": (70, 255, 70),
-        "DIVIDER": (115, 48, 82),
-        "THUMB_BG": (20, 20, 20),
-        "PROGRESS_BG": (49, 53, 65),
+        "DIVIDER": (38, 172, 146),
+        "THUMB_BG": (12, 38, 40),
+        "PROGRESS_BG": (28, 78, 75),
         "BADGE_LIVE": (220, 30, 30),
         "BADGE_NEW": (255, 120, 0),
-        "OVERLAY": (0, 0, 0, 240),
+        "OVERLAY": (0, 0, 0, 235),
     }),
 }
 
@@ -1277,6 +1277,7 @@ TRANSLATIONS = {
 
 
 TRANSLATIONS["한국어"] = {
+    "settings_pick_hint":"위아래 선택   A 적용   B 취소", "settings_pick":"선택",
     "sec_account":"계정", "settings_login":"YouTube 로그인", "settings_logout":"로그아웃",
     "settings_signed_in_as":"로그인 계정", "settings_not_signed_in":"로그인하지 않음",
     "login_title":"YouTube 로그인", "login_open":"휴대폰이나 PC에서 아래 주소를 여세요",

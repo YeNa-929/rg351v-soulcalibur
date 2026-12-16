@@ -235,7 +235,7 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         # panels the SAME call simply opens at the bigger native size
         # (that is what makes the resolution adaptative).
         self.window = SDL_CreateWindow(
-            b"PilasTube",
+            b"QWER TUBE",
             SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
             WINDOW_WIDTH, WINDOW_HEIGHT,
             SDL_WINDOW_SHOWN
@@ -244,19 +244,19 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
             LOG("window (SHOWN %dx%d) failed: %s - trying FULLSCREEN" %
                 (WINDOW_WIDTH, WINDOW_HEIGHT, _sdl_err()), "SDL")
             self.window = SDL_CreateWindow(
-                b"PilasTube", 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT,
+                b"QWER TUBE", 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT,
                 SDL_WINDOW_FULLSCREEN)
         if not self.window:
             LOG("window (FULLSCREEN) failed: %s - trying FULLSCREEN_DESKTOP"
                 % _sdl_err(), "SDL")
             self.window = SDL_CreateWindow(
-                b"PilasTube", 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT,
+                b"QWER TUBE", 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT,
                 SDL_WINDOW_FULLSCREEN_DESKTOP)
         if not self.window:
             LOG("window (FULLSCREEN_DESKTOP) failed: %s - trying logical "
                 "size" % _sdl_err(), "SDL")
             self.window = SDL_CreateWindow(
-                b"PilasTube", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+                b"QWER TUBE", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                 SCREEN_WIDTH, SCREEN_HEIGHT, 0)
         if not self.window:
             LOG("FATAL: window creation failed: %s" % _sdl_err(), "SDL")
@@ -656,7 +656,7 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         LOG("app initialised - yt-dlp: %s | player: %s | prefs: %s" %
             (self.ytdlp_path, self.video_player, self.prefs.path))
         LOG("yt-dlp version: %s" % self.ytdlp_ver, "YTDLP")
-        print("PilasTube %s" % APP_VERSION)
+        print("QWER TUBE %s" % APP_VERSION)
         print("yt-dlp: %s" % self.ytdlp_path)
         print("Player: %s" % self.video_player)
         print("Prefs: %s" % self.prefs.path)
@@ -1708,7 +1708,7 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
             ("account", tr("sec_account"), account_rows),
             ("general", tr("sec_general"), [
                 ("choice", tr("settings_language"), "language", LANGUAGES),
-                ("choice", tr("settings_theme"), "theme", ["Dark", "OLED"]),
+                ("choice", tr("settings_theme"), "theme", ["GEN TUBE", "WIGE TUBE"]),
                 ("choice", tr("settings_search_count"), "search_count",
                  ["8", "12", "16", "24"]),
                 ("choice", tr("settings_auto_load"), "auto_load", on_off),
@@ -1947,7 +1947,6 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
 
         if key == "theme":
             self._apply_theme()
-            self.text_cache.clear()
         elif key == "language":
             self._update_settings_items()
             self.text_cache.clear()
@@ -3520,8 +3519,8 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         except Exception:
             pass
 
-        if getattr(self, "rosa_texture", None):
-            SDL_DestroyTexture(self.rosa_texture)
+        if getattr(self, "brand_texture", None):
+            SDL_DestroyTexture(self.brand_texture)
         if self.font:
             ttf.TTF_CloseFont(self.font)
         if self.font_large:
@@ -3562,7 +3561,7 @@ player.PilasTubeApp = PilasTubeApp
 
 if __name__ == "__main__":
     print("Script dir: %s" % SCRIPT_DIR)
-    print("PilasTube %s" % APP_VERSION)
+    print("QWER TUBE %s" % APP_VERSION)
     print("yt-dlp: %s" % YTDLP_PATH)
     print("Player: %s" % VIDEO_PLAYER)
     print("Python: %s" % _py_version())

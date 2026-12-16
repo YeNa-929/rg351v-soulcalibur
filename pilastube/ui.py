@@ -90,7 +90,7 @@ def _show_crash_screen(app, exc_lines):
             SDL_SetRenderDrawColor(app.renderer, 24, 8, 8, 255)
             SDL_RenderClear(app.renderer)
             y = 40
-            app.draw_text_centered("PilasTube - ERROR", SCREEN_WIDTH / 2, y,
+            app.draw_text_centered("QWER TUBE - ERROR", SCREEN_WIDTH / 2, y,
                                    app.C.STATUS_ERROR, app.font_large)
             y += 60
             for line in exc_lines[:12]:
@@ -128,7 +128,17 @@ class UIMixin(object):
         return None
 
     def _apply_theme(self):
-        self.C = THEMES.get(self.prefs.get("theme", "Dark"), THEMES["Dark"])
+        self.theme = self.prefs.get("theme", "GEN TUBE")
+        self.wige = self.theme == "WIGE TUBE"
+        self.C = THEMES[self.theme]
+        if getattr(self, "brand_texture", None):
+            SDL_DestroyTexture(self.brand_texture)
+        self.brand_texture = None
+        for texture, _, _ in self.text_cache.values():
+            if texture:
+                SDL_DestroyTexture(texture)
+        self.text_cache.clear()
+        self.need_redraw = True
 
     # =====================================================================
     # THUMBNAILS (cached, async - carried over from v1)
@@ -612,12 +622,14 @@ class UIMixin(object):
             self.need_redraw = True
 
     @staticmethod
-    @lru_cache(maxsize=1)
-    def _wordmark():
-        # ROSA TUBE: custom 6x8 block letters, one shared pixel grid.
+    @lru_cache(maxsize=4)
+    def _wordmark(compact, wige):
+        # GEN TUBE: custom 6x8 block letters, one shared pixel grid.
         glyphs = {
-            "R": (62,63,51,51,62,60,54,51),
-            "O": (30,63,51,51,51,51,63,30),
+            "G": (62,127,96,111,103,99,127,62),
+            "N": (99,115,123,123,111,111,103,99),
+            "W": (195,195,195,219,219,255,255,102),
+            "I": (31,31,4,4,4,4,31,31),
             "S": (31,63,48,62,31,3,63,62),
             "A": (12,30,51,51,63,63,51,51),
             "T": (63,63,12,12,12,12,12,12),
@@ -626,46 +638,55 @@ class UIMixin(object):
             "E": (63,63,48,62,62,48,63,63),
         }
         groups = []
-        for text, start, face, shade in (
-                ("ROSA", 61, (255,246,240), (139,99,148)),
-                ("TUBE", 152, (255,77,151), (144,30,91))):
-            for offset, color in ((3,shade),(0,face)):
-                spans = [SDL_Rect(start+i*21+3*x, 11+3*y+offset, 3, 3)
-                         for i,ch in enumerate(text)
-                         for y,row in enumerate(glyphs[ch])
-                         for x in range(6) if row & (32 >> x)]
+        words = (
+            ("WIGE", 60 if compact else 84, (224,255,247), (23,179,153)),
+            ("TUBE", 154 if compact else 210, (201,255,70), (104,180,53)),
+        ) if wige else (
+                ("GEN", 74 if compact else 110, (255,248,235), (193,106,254)),
+                ("TUBE", 152 if compact else 213, (255,224,42), (246,148,13)))
+        for text, start, face, shade in words:
+            size = 3 if compact else 4
+            for offset, color in ((size,shade),(0,face)):
+                spans = []
+                left = start
+                for ch in text:
+                    width = {"W":8, "I":5, "G":7, "N":7}.get(ch,6)
+                    for y,row in enumerate(glyphs[ch]):
+                        for x in range(width):
+                            if row & (1 << (width-1-x)):
+                                spans.append(SDL_Rect(left+size*x, (11 if compact else 19)+size*y+offset, size, size))
+                    left += size*(width+1)
                 groups.append((color, (SDL_Rect * len(spans))(*spans)))
         return groups
 
-    def draw_rosa(self):
-        if not hasattr(self, "rosa_texture"):
-            self.rosa_texture = None
-            # The 38px mip is sampled with premultiplied alpha at build time.
-            # This also avoids uploading a full-size PNG on a 1GB handheld.
-            import sdl2
-            try:
-                with open(os.path.join(SCRIPT_DIR, "rosa.bgra"), "rb") as f:
-                    data = f.read(38*38*4)
-                if len(data) == 38*38*4:
-                    buf = ctypes.create_string_buffer(data)
-                    surf = sdl2.SDL_CreateRGBSurfaceWithFormatFrom(
-                        buf, 38, 38, 32, 152, sdl2.SDL_PIXELFORMAT_ARGB8888)
-                    if surf:
-                        self.rosa_texture = SDL_CreateTextureFromSurface(self.renderer, surf)
-                        SDL_FreeSurface(surf)
-            except OSError:
-                LOG("Missing header texture", "SDL")
-        if self.rosa_texture:
-            SDL_RenderCopy(self.renderer, self.rosa_texture, None, SDL_Rect(12, 5, 38, 38))
-        else:
-            self.draw_logo(12, 12, 34, 24)
-        for color, rects in self._wordmark():
+    def draw_brand(self):
+        import sdl2
+        width = 60 if self.wige else 90
+        if self.brand_texture is None:
+            filename = "wige.bgra" if self.wige else "gen.bgra"
+            with open(os.path.join(SCRIPT_DIR, filename), "rb") as stream:
+                data = stream.read()
+            if len(data) != width * 60 * 4:
+                raise ValueError("Invalid texture: " + filename)
+            buf = ctypes.create_string_buffer(data)
+            surf = sdl2.SDL_CreateRGBSurfaceWithFormatFrom(
+                buf, width, 60, 32, width * 4, sdl2.SDL_PIXELFORMAT_ARGB8888)
+            if surf:
+                self.brand_texture = SDL_CreateTextureFromSurface(self.renderer, surf)
+                SDL_FreeSurface(surf)
+        if self.brand_texture:
+            h = 36 if self.compact_header else 60
+            rect = SDL_Rect(12 if self.wige else 10, 6 if self.compact_header else 7, width*h//60, h)
+            SDL_RenderCopy(self.renderer, self.brand_texture, None, rect)
+        for color, rects in self._wordmark(self.compact_header, self.wige):
             SDL_SetRenderDrawColor(self.renderer, *color, 255)
             SDL_RenderFillRects(self.renderer, rects, len(rects))
 
     def render_header(self):
-        self.draw_rect(0, 0, SCREEN_WIDTH, 50, self.C.BG_PRIMARY)
-        self.draw_rosa()
+        self.compact_header = self.current_nav in (NAV_SETTINGS, NAV_CATEGORIES) and not self.search_active
+        self.header_h = 50 if self.compact_header else 75
+        self.draw_rect(0, 0, SCREEN_WIDTH, self.header_h, self.C.BG_PRIMARY)
+        self.draw_brand()
         # Keep routine startup and activity diagnostics out of the header.
         if self.status and self.status_type == "error":
             msg = self.status[:26]
@@ -680,9 +701,9 @@ class UIMixin(object):
         # channel view title
         if self.channel_view:
             ch = self.channel_view.get("title", "") or self.t("channel_title")
-            self.draw_text("> %s" % ch[:22], 272, 24, self.C.TEXT_SECONDARY,
+            self.draw_text("> %s" % ch[:19], 310, 24, self.C.TEXT_SECONDARY,
                            self.font_small)
-        self.draw_rect(0, 49, SCREEN_WIDTH, 1, self.C.DIVIDER)
+        self.draw_rect(0, self.header_h-1, SCREEN_WIDTH, 1, self.C.DIVIDER)
 
     def render_navigation(self):
         import nav_icons
@@ -717,17 +738,15 @@ class UIMixin(object):
             x = i * item_w
             cx = x + item_w // 2
             active = self.current_nav == nav_id and not self.channel_view
-            if active:
-                self.rounded(cx - 16, nav_y + 1, 32, 2, self.C.YT_RED, 1)
-            nav_icons.draw(self.renderer, icon_type, cx, nav_y + 6, active)
-            label_color = self.C.TEXT_PRIMARY if active else self.C.TEXT_TERTIARY
-            self.draw_text_centered(label, cx, nav_y + 33,
+            nav_icons.draw(self.renderer, icon_type, cx, nav_y + 8, active, self.wige)
+            label_color = self.C.YT_RED if active else self.C.TEXT_TERTIARY
+            self.draw_text_centered(label, cx, nav_y + 35,
                            label_color, self.font_small)
 
     # ------------------------------------------------------------- content
     def render_content(self):
-        y = 55
-        h = SCREEN_HEIGHT - 55 - 73
+        y = self.header_h + 7
+        h = SCREEN_HEIGHT - y - 73
 
         if self.current_nav == NAV_SETTINGS and not self.channel_view:
             self.render_settings(y, h)
@@ -945,10 +964,10 @@ class UIMixin(object):
 
     # --------------------------------------------------------- video cards
     def render_video_list(self, videos, start_y, height):
-        card_h = 108
+        card_h = 99
         margin = 8
-        thumb_w = 170
-        thumb_h = 96
+        thumb_w = 156
+        thumb_h = 88
 
         base_visible = height // (card_h + margin)
         visible = base_visible
@@ -1031,11 +1050,11 @@ class UIMixin(object):
             subbed = self.subs.is_subscribed(video.channel_id)
             if subbed and channel:
                 channel = "* " + channel
-            self.draw_text(channel[:27], info_x, y + 65, self.C.TEXT_TERTIARY,
+            self.draw_text(channel[:27], info_x, y + 58, self.C.TEXT_TERTIARY,
                            self.font_tiny)
             meta = " - ".join([x for x in [video.format_views(),
                                            video.format_date()] if x])
-            self.draw_text(meta[:34], info_x, y + 84, self.C.TEXT_TERTIARY,
+            self.draw_text(meta[:34], info_x, y + 76, self.C.TEXT_TERTIARY,
                            self.font_tiny)
             y += card_h + margin
 
@@ -1068,7 +1087,7 @@ class UIMixin(object):
         each) - both fit the 352px content area of the 640x480 screen."""
         self.draw_text(self.t("settings_title"), 20, start_y + 8,
                        self.C.TEXT_PRIMARY, self.font_large)
-        self.draw_text("r36swiki.com", SCREEN_WIDTH - 105, start_y + 12,
+        self.draw_text("QWER TUBE", SCREEN_WIDTH - 105, start_y + 12,
                        self.C.TEXT_PRIMARY, self.font_small)
 
         list_y = start_y + 42
@@ -1162,7 +1181,7 @@ class UIMixin(object):
         self.draw_rect(box_x, box_y, box_w, box_h, self.C.CARD_BG)
         self.draw_rect(box_x, box_y, box_w, 34, self.C.YT_RED)
         title = (p.get("label") or self.t("settings_pick"))[:26]
-        self.draw_text(title, box_x + 12, box_y + 9, self.C.TEXT_PRIMARY,
+        self.draw_text(title, box_x + 12, box_y + 9, self.C.BG_PRIMARY,
                        self.font_small)
         for i, opt in enumerate(options):
             y = box_y + 44 + i * row_h
@@ -1173,6 +1192,9 @@ class UIMixin(object):
                 self.draw_rect(box_x + 8, y, 3, row_h - 4, self.C.YT_RED)
             # v3.4: translate RAW On/Off values ONCE, at render time (the
             # old double-translation made both options read "Desligado")
+            if p.get("key") == "theme" and opt in THEMES:
+                self.rounded(box_x + box_w-64, y+7, 20, 16, THEMES[opt].DIVIDER, 5)
+                self.rounded(box_x + box_w-40, y+7, 20, 16, THEMES[opt].YT_RED, 5)
             opt_text = opt
             if opt == "On":
                 opt_text = self.t("settings_on")
@@ -1189,11 +1211,10 @@ class UIMixin(object):
     # KEYBOARD + SUGGESTIONS
     # =====================================================================
     def render_keyboard(self):
-        kb_y = 140
+        kb_y = 153
         self.draw_text(self.t("nav_search") if self.keyboard_mode == "search" else "Proxy",
-                       18, 66, self.C.TEXT_PRIMARY, self.font_large)
-        self.draw_rect(0, kb_y - 45, SCREEN_WIDTH, SCREEN_HEIGHT - kb_y + 45,
-                       (0, 0, 0), 240)
+                       18, 84, self.C.TEXT_PRIMARY, self.font)
+        self.draw_rect(0, kb_y - 45, SCREEN_WIDTH, SCREEN_HEIGHT - kb_y + 45, self.C.BG_PRIMARY)
 
         input_y = kb_y - 38
         self.rounded(15, input_y-2, SCREEN_WIDTH - 30, 36, self.C.CARD_SELECTED, 18)
@@ -1216,7 +1237,7 @@ class UIMixin(object):
             self.render_suggestions(input_y + 38, kb_y - input_y - 40)
             return
 
-        key_w, key_h, gap = 55, 46, 6
+        key_w, key_h, gap = 55, 43, 6
 
         layout = self.symbol_layout if self.sym_page else self.keyboard_layout.copy()
         if self.caps_lock and not self.sym_page:
@@ -1230,7 +1251,7 @@ class UIMixin(object):
                 self.rounded(x, y, key_w, key_h,
                                self.C.YT_RED if selected else self.C.BG_TERTIARY)
                 self.draw_text_centered(char, x + key_w // 2, y + 14,
-                               self.C.TEXT_PRIMARY, self.font)
+                               self.C.BG_PRIMARY if selected else self.C.TEXT_PRIMARY, self.font)
 
         ctrl_y = kb_y + 4 * (key_h + gap)
         if self.sym_page:
@@ -1249,10 +1270,10 @@ class UIMixin(object):
             selected = self.keyboard_row == 4 and self.keyboard_col == i
             bg = self.C.YT_RED if (selected or i == 4) else self.C.BG_TERTIARY
             if i == 3 and not selected:
-                bg = (60, 60, 60)
+                bg = self.C.CARD_SELECTED
             self.rounded(ctrl_x, ctrl_y, w, key_h, bg, 15)
             self.draw_text_centered(label, ctrl_x + w // 2, ctrl_y + 15,
-                           self.C.TEXT_PRIMARY, self.font_small)
+                           self.C.BG_PRIMARY if bg == self.C.YT_RED else self.C.TEXT_PRIMARY, self.font_small)
             ctrl_x += w + gap
 
 

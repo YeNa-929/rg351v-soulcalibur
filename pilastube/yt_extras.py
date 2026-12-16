@@ -51,8 +51,8 @@ except ImportError:                                        # pragma: no cover
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PREFS_FILE = os.path.join(SCRIPT_DIR, "u_preferences.txt")
 
-APP_NAME = "PilasTube"
-APP_VERSION = "1.0.6"
+APP_NAME = "QWER TUBE"
+APP_VERSION = "2.0.0"
 
 # Use system trust roots, including for updates.
 # (Same behaviour as v1 of the app; only used for read-only public APIs.)
@@ -108,7 +108,7 @@ DEFAULT_PREFS = {
     "wizard_date": "",
     # general
     "language": "한국어",
-    "theme": "Dark",
+    "theme": "GEN TUBE",
     "search_count": "8",
     "auto_load": "On",
     # playback
@@ -185,6 +185,8 @@ class Preferences(object):
                     pass
         if merged.get("quality") not in ("240p", "360p", "480p"):
             merged["quality"] = "360p"
+        if merged.get("theme") not in ("GEN TUBE", "WIGE TUBE"):
+            merged["theme"] = "GEN TUBE"
         self.data = merged
 
     def get(self, key, default=""):
@@ -213,7 +215,7 @@ class Preferences(object):
                 ("wizard_date", "Wizard completion date"),
                 ("app_version", "App version"),
                 ("language", "UI language"),
-                ("theme", "Theme: Dark / OLED"),
+                ("theme", "Theme: GEN TUBE / WIGE TUBE"),
                 ("quality", "Video quality: 240p/360p/480p"),
                 ("hwdec", "Hardware decoding: On/Off"),
                 ("seek_interval", "Seek interval (L/R buttons) seconds"),
@@ -569,6 +571,7 @@ def net_looks_offline(exc):
 def ytdlp_common_args(prefs, for_video=False):
     """Shared yt-dlp CLI args derived from user preferences (route options)."""
     args = [
+        "--ignore-config", "--cache-dir", os.path.join(SCRIPT_DIR, ".yt-dlp-cache"),
         "--no-warnings",
         "--js-runtimes", "quickjs:" + os.path.join(SCRIPT_DIR, "qjs"),
         "--ignore-errors",

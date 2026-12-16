@@ -96,30 +96,14 @@ pm_tty_splash() {                  # the boot/loading screen
     # compact ASCII splash (fits small 4:3 terminals, pure ASCII - no
     # broken encoding on handheld firmwares)
     cat > /dev/tty0 2>/dev/null <<'EOF'
+QWER TUBE
 Loading... Please Wait.
-
- ____ ___ _     _    ____
-|  _ \_ _| |   / \  / ___|
-| |_) | || |  / _ \ \___ \
-|  __/| || |_| ___ \ ___) |
-|_|  |___|____/_/ \_\____/
-
-       /\
-      //\\
- ____//__\\____
- \.-//----\\-,/
-  \v/      \v/
-  /\\      //\
- //_\\____//_\\
-'----\\--//----`
-      \//
-       \/
 
 EOF
 }
 
 pm_tty_failed() {                  # crash exit message (DDLC failure path)
-    pm_tty_message "PilasTube failed." \
+    pm_tty_message "QWER TUBE failed." \
                    "Check pilastube/logs/detailed.txt."
 }
 
@@ -189,11 +173,11 @@ rotate() {
 rotate "$DETAILED" 524288          # 512 KB
 rotate "$SIMPLE"   131072          # 128 KB
 
-LOG "================ PilasTube launch begins ================"
+LOG "================ QWER TUBE launch begins ================"
 LOG "script: ${BASH_SOURCE[0]}"
 LOG "port dir: $PORT_DIR"
 LOG "app dir: $APP_DIR"
-SLOG "PilasTube starting"
+SLOG "QWER TUBE starting"
 
 # signals are crash exits while the app runs (DDLC trap pattern)
 trap 'LOG "terminated by SIGHUP"; pm_tty_failed; exit 129' HUP
@@ -203,35 +187,13 @@ trap 'LOG "terminated by SIGTERM"; pm_tty_failed; exit 143' TERM
 # ---------------------------------------------------------------------------
 # 1. Sanity check the app folder before anything else
 # ---------------------------------------------------------------------------
-for NEED in PilasTube.py player.py ui.py auth.py utils.py yt_extras.py rg351v.py nav_icons.py; do
+for NEED in PilasTube.py player.py ui.py auth.py utils.py yt_extras.py rg351v.py nav_icons.py gen.bgra wige.bgra; do
     if [ ! -f "$APP_DIR/$NEED" ]; then
         LOG "FATAL: $APP_DIR/$NEED not found - bad install layout"
         SLOG "Failed to start: app folder incomplete"
-        pm_tty_message "PilasTube failed." \
-                       "pilastube/$NEED missing next to ROSA TUBE.sh"
+        pm_tty_message "QWER TUBE failed." \
+                       "pilastube/$NEED missing next to QWER TUBE.sh"
         exit 1
-    fi
-done
-
-# ---------------------------------------------------------------------------
-# 2. Migrate user data from the older "youtube" app installs (v1 / v2.0)
-# ---------------------------------------------------------------------------
-for OLD_DIR in "/roms/ports/youtube" "$PORT_DIR/youtube"; do
-    if [ -d "$OLD_DIR" ] && [ "$OLD_DIR" != "$APP_DIR" ]; then
-        for f in yt_favorites.json yt_history.json yt_positions.json \
-                 yt_blocked.json yt_searches.json yt_subs.json \
-                 yt_seen.json u_preferences.txt oauth_token.json; do
-            if [ -f "$OLD_DIR/$f" ] && [ ! -f "$APP_DIR/$f" ]; then
-                cp -f "$OLD_DIR/$f" "$APP_DIR/$f" 2>/dev/null \
-                    && LOG "migrated $f from $OLD_DIR" \
-                    && SLOG "Imported old data: $f"
-            fi
-        done
-        # keep old favourites thumbnails so the first browse is instant
-        if [ -d "$OLD_DIR/.thumb_cache" ] && [ ! -d "$APP_DIR/.thumb_cache" ]; then
-            cp -rf "$OLD_DIR/.thumb_cache" "$APP_DIR/.thumb_cache" 2>/dev/null \
-                && LOG "migrated .thumb_cache from $OLD_DIR"
-        fi
     fi
 done
 
@@ -382,9 +344,9 @@ RC=$?
 
 LOG "app exited with code $RC"
 if [ "$RC" -eq 0 ]; then
-    SLOG "PilasTube closed normally"
+    SLOG "QWER TUBE closed normally"
 else
-    SLOG "PilasTube exited with error (code $RC) - see logs/detailed.txt"
+    SLOG "QWER TUBE exited with error (code $RC) - see logs/detailed.txt"
     # DDLC failure path: clear the TTY, show the two-line failure message
     # (the full transcript is already in logs/detailed.txt)
     pm_tty_failed

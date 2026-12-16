@@ -44,7 +44,37 @@ if "--sdl" in sys.argv:
             app.handle_keyboard_select()
         assert app.search_query == "한글"
         app.render()
-        assert app.rosa_texture
+        assert app.brand_texture
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            original = app.prefs
+            app.prefs = y.Preferences(os.path.join(tmp, "test.txt"))
+            app.prefs.set("quality","240p")
+            app._apply_theme()
+            app.search_active = False
+            app.current_nav = p.NAV_SETTINGS
+            app.settings_pane, app.settings_section = "left", 0
+            app.settings_dir("down")
+            app.settings_dir("right")
+            app.settings_dir("down")
+            assert app._current_setting_row()[2] == "theme"
+            app.settings_select()
+            app.settings_dir("down")
+            app.render()
+            app.settings_back()
+            assert app.theme == "GEN TUBE"
+            for direction, theme in [("down","WIGE TUBE"),("up","GEN TUBE")]:
+                app.settings_select()
+                app.settings_dir(direction)
+                app.settings_select()
+                app.render()
+                assert app.theme == theme and app.brand_texture
+                loaded = y.Preferences(app.prefs.path)
+                assert loaded.get("theme")==theme and loaded.get("quality")=="240p"
+            app.prefs = original
+            app._apply_theme()
+            app.current_nav = p.NAV_SEARCH
+            print("Theme picker, cancel, switching and persistence OK")
         app.search_active = False
         app.is_playing = True
         app.player_seek = Mock()

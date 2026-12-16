@@ -1,18 +1,24 @@
-# ROSA TUBE · RG351V v1.0.6
+# QWER TUBE · RG351V v2.0.0
 
 Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이언트입니다. [josepilas의 PilasTube](https://github.com/josepilas/PilasTube/tree/22ce00e8218e5b6b653f8c18e57153050e68eb4d) v0.3.9를 수정했습니다. 원작 소스와 저작권 고지는 유지하며 변경된 앱 소스도 [MPL-2.0](LICENSE)으로 배포합니다. YouTube 및 Google과 제휴하지 않습니다.
 
-**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v1.0.6/RG351V-PilasTube-v1.0.6.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v1.0.6)
+**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.0.0/RG351V-QWER-TUBE-v2.0.0.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v2.0.0)
 
 > 실기 검증 전입니다. Windows의 SDL 가상 화면과 모의 입력으로 테스트했습니다. RG351V의 영상·소리, 물리 버튼, 속도, 발열, Wi-Fi 안정성, 종료 후 메뉴 복귀는 확인이 필요합니다.
 
-![ROSA TUBE 한글 자판](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v1.0.6/docs/keyboard.png)
+## 두 테마, 하나의 앱
 
-PC에서 SDL 가상 화면을 캡처했습니다. 상단에는 일반 상태 문구를 숨기고 오류만 표시합니다. 썸네일 표시에는 SDL2_image의 PNG 및 JPEG 지원이 필요합니다.
+**Ports → QWER TUBE**를 실행하고 **설정 → 일반 → 테마**에서 방향키로 선택하세요. **A**를 누르면 바로 적용되고 **B**로 취소할 수 있습니다. 처음 실행하거나 이전 버전에서 업데이트하면 GEN TUBE가 열립니다. 이후에는 마지막 선택이 유지됩니다. 두 테마는 로그인, 시청 기록, 즐겨찾기와 재생 설정을 공유합니다.
+
+| GEN TUBE · 보라색과 노란색 | WIGE TUBE · 청록색과 라임색 |
+|:--:|:--:|
+| ![GEN TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.0.0/docs/gen.png) | ![WIGE TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.0.0/docs/wige.png) |
+
+[테마 선택 화면 보기](https://github.com/YeNa-929/rg351v-youtube/blob/v2.0.0/docs/theme.png) · 화면은 PC에서 SDL로 캡처했습니다.
 
 ## 설치
 
-**기존 버전 업데이트** — SD 카드에서 기존 `ports/PilasTube.sh`만 제거한 뒤 새 ZIP을 같은 위치에 풀고 게임 목록을 갱신하세요. 설정과 기록이 있는 `pilastube` 폴더는 그대로 두세요. 예전 이름이 남아 있으면 해당 항목의 사용자 지정 이름도 확인하세요.
+**기존 버전 업데이트** — 기존 앱의 실행 스크립트만 SD 카드의 ports 폴더 밖으로 옮기세요. 설정과 기록이 있는 `pilastube` 폴더는 백업 후 유지하세요. 새 ZIP을 같은 위치에 덮어 풀고 게임 목록을 갱신하면 실행 항목이 하나만 남습니다.
 
 1. ROCKNIX에서 Wi-Fi와 날짜·시간을 확인하고 PortMaster를 설치 또는 업데이트한 뒤 한 번 실행하세요. 기기를 정상 종료하고 게임 SD 카드를 PC에 연결합니다.
 2. 위의 설치 ZIP을 받으세요. GitHub의 Source code ZIP은 설치용이 아닙니다. 기존 설치가 있다면 pilastube 폴더를 백업하세요.
@@ -20,7 +26,7 @@ PC에서 SDL 가상 화면을 캡처했습니다. 상단에는 일반 상태 문
 
 ~~~text
 ports/
-├── ROSA TUBE.sh
+├── QWER TUBE.sh
 └── pilastube/
     ├── PilasTube.py
     ├── yt-dlp
@@ -29,7 +35,7 @@ ports/
     └── ... 나머지 파일
 ~~~
 
-4. 카드를 안전하게 분리해 기기에 넣고 부팅합니다. 게임 목록을 갱신한 뒤 **Ports → ROSA TUBE**를 실행하세요. 상단에는 ROSA TUBE라고 표시됩니다.
+4. 카드를 안전하게 분리해 기기에 넣고 부팅합니다. 게임 목록을 갱신한 뒤 **Ports → QWER TUBE**를 실행하세요. 앱 상단에는 선택한 테마 이름이 표시됩니다.
 5. X로 검색창을 열고 방향키와 A로 자모를 입력합니다. 예를 들어 ㅎ ㅏ ㄴ ㄱ ㅡ ㄹ 순으로 누르면 한글이 됩니다. 아래쪽 첫 버튼으로 한글 → ABC → 기호를 전환합니다. START로 검색하고 결과에서 A를 누르세요.
 
 ## 키 배치
@@ -65,7 +71,7 @@ ports/
 
 |증상|확인할 내용|
 |---|---|
-|Ports에 없음|ROSA TUBE.sh 경로와 중복 폴더를 확인하고 게임 목록을 갱신합니다.|
+|Ports에 없음|QWER TUBE.sh 경로와 중복 폴더를 확인하고 게임 목록을 갱신합니다.|
 |바로 메뉴로 돌아옴|pilastube/logs/simple.txt와 detailed.txt 마지막 줄을 확인합니다. Python, SDL2_ttf, 실행 권한, 저장 공간을 확인하세요.|
 |검색이나 재생 실패|기기 시간과 Wi-Fi를 확인하고 설정의 네트워크 메뉴에서 yt-dlp를 업데이트하세요. 다른 공개 영상도 시험하세요. 상한 이하 포맷이 없으면 재생하지 않습니다.|
 |소리 끊김·발열|X에서 240p로 낮추고 Y에서 1배속으로 재생하세요. 기기 음량과 오디오 출력도 확인합니다.|
@@ -76,4 +82,4 @@ ports/
 
 ## 소스와 테스트
 
-[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v1.0.6)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링과 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다.
+[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v2.0.0)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링, 테마 변경·취소·저장, 게임패드 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다.
