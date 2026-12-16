@@ -1,8 +1,8 @@
-# QWER TUBE · RG351V v2.1.0
+# QWER TUBE · RG351V v2.1.1
 
 Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이언트입니다. [josepilas의 PilasTube](https://github.com/josepilas/PilasTube/tree/22ce00e8218e5b6b653f8c18e57153050e68eb4d) v0.3.9를 수정했습니다. 원작 소스와 저작권 고지는 유지하며 변경된 앱 소스도 [MPL-2.0](LICENSE)으로 배포합니다. YouTube 및 Google과 제휴하지 않습니다.
 
-**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.0/RG351V-QWER-TUBE-v2.1.0.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v2.1.0)
+**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.1/RG351V-QWER-TUBE-v2.1.1.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v2.1.1)
 
 > RG351V / ROCKNIX 실기에서 영상 재생, 목록 및 재생 UI 개선, Auto 코덱 재생과 상주 추출을 확인했습니다. 전체 영상 호환성, 음성 싱크 및 새 설치 전체는 미검증입니다.
 
@@ -12,9 +12,9 @@ Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이�
 
 | GEN TUBE · 보라색과 노란색 | WIGE TUBE · 청록색과 라임색 |
 |:--:|:--:|
-| ![GEN TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.0/docs/gen.png) | ![WIGE TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.0/docs/wige.png) |
+| ![GEN TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.1/docs/gen.png) | ![WIGE TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.1/docs/wige.png) |
 
-[테마 선택 화면 보기](https://github.com/YeNa-929/rg351v-youtube/blob/v2.1.0/docs/theme.png) · 화면은 PC에서 SDL로 캡처했습니다.
+[테마 선택 화면 보기](https://github.com/YeNa-929/rg351v-youtube/blob/v2.1.1/docs/theme.png) · 화면은 PC에서 SDL로 캡처했습니다.
 
 ## 설치
 
@@ -66,7 +66,7 @@ ports/
 - ARM64 런타임은 실기 작업본에서 가져온 파일을 포함합니다. Node.js, yt-dlp, FFmpeg 및 QuickJS 관련 기존 라이선스와 고지를 유지합니다. GitHub의 100 MiB 파일 제한 때문에 실행 파일은 별도 릴리스 런타임 ZIP에 두며, 설치 ZIP에는 모두 포함합니다. `runtime-manifest.json`에서 파일별 SHA-256 및 전체 런타임 ZIP 체크섬을 확인할 수 있습니다.
 - UI와 검색, 계정 화면은 한국어 중심이며 일부 고급 메뉴와 오류 문구는 영어입니다. [갈무리 2.40.3](https://github.com/quiple/galmuri)와 [나눔고딕](https://github.com/google/fonts/tree/main/ofl/nanumgothic)은 SIL OFL입니다. 폰트·PySDL2·각 실행 파일의 고지는 pilastube 폴더에 있습니다. [FFmpeg 빌드 소스](https://johnvansickle.com/ffmpeg/old-releases/), [FFmpeg 원본](https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz), [yt-dlp 배포판 라이선스](https://github.com/yt-dlp/yt-dlp#license)도 참고하세요.
 
-## v2.1.0 · 실기 최적화
+## v2.1.1 · 실기 최적화
 
 - 검은 화면 영역, 목록 스크롤 및 재생 중 UI 표시 개선.
 - visionOS 추출 경로와 상주 Python 엔진, 기존 추출 경로 및 메모리 내 캐시 유지. 재생 버튼을 누르기 전에는 영상 메타데이터를 선행 요청하지 않습니다.
@@ -76,6 +76,13 @@ ports/
 - 상주 엔진 스트림 검사 및 기존 추출 경로 복귀 코드 포함. 모든 서버 오류 해결을 보장하지 않습니다.
 
 이 버전의 설치 ZIP에는 전체 실행 파일이 포함됩니다. 소스 재빌드용 런타임 ZIP을 별도로 설치할 필요는 없습니다.
+
+
+## v2.1.1 · 배포 경량화
+
+- 동일한 Node.js 실행 파일의 중복 사본 제거. 기존 경로는 작은 실행 래퍼로 유지합니다.
+- 기존 yt-dlp 실행 경로도 동일 버전의 ARM64 onedir 엔진을 공유하도록 변경했습니다. 기존 명령 인자와 상주 엔진은 유지합니다.
+- 360p + Auto 권장, 기존 테마 및 재생 최적화 유지. 새 패키지 실기 검증은 아직 필요합니다.
 
 ## 문제 해결
 
@@ -92,4 +99,4 @@ ports/
 
 ## 소스와 테스트
 
-[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v2.1.0)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링, 테마 변경·취소·저장, 게임패드 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다. 런타임 ZIP을 내려받을 때 GitHub CLI가 필요합니다. 로컬 런타임 ZIP이 있다면 `python package.py dist /path/to/QWER-TUBE-runtime-v2.1.0.zip`으로 재빌드할 수 있습니다.
+[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v2.1.1)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링, 테마 변경·취소·저장, 게임패드 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다. 런타임 ZIP을 내려받을 때 GitHub CLI가 필요합니다. 로컬 런타임 ZIP이 있다면 `python package.py dist /path/to/QWER-TUBE-runtime-v2.1.1.zip`으로 재빌드할 수 있습니다.

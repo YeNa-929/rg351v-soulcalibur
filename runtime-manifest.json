@@ -1,6 +1,6 @@
 {
-  "archive": "QWER-TUBE-runtime-v2.1.0.zip",
-  "archive_sha256": "7be801b6c112971fe7b383b92e3253eb68d92fa31a3b66bfb75df1bfef0b5a3c",
+  "archive": "QWER-TUBE-runtime-v2.1.1.zip",
+  "archive_sha256": "5f9d6ce7d4869a328f8c313d6c304dcbbaff89eaa6b84ed2a3b5f7a0bcb3d15d",
   "files": {
     "pilastube/ffmpeg-linux-arm64.qwer-original": {
       "mode": 493,
@@ -21,11 +21,6 @@
       "mode": 420,
       "sha256": "416289f1c642cb0705206b80efa51b9bafead2e1581182dddaeb533d9feb6361",
       "size": 3080135
-    },
-    "pilastube/yt-dlp": {
-      "mode": 493,
-      "sha256": "0243f4158e7843b51a714c950d7866219441619c23d4eba4b7f0ab999f9ac861",
-      "size": 40852840
     },
     "pilastube/yt-fast-runtime/_internal/Cryptodome/Cipher/_ARC4.abi3.so": {
       "mode": 493,
@@ -752,16 +747,11 @@
       "sha256": "e6fe4b2737342acc9d89fa5f92d396327f70e4eb440502559dd10698db4eeb92",
       "size": 138721
     },
-    "pilastube/yt-fast-runtime/qwer-node": {
-      "mode": 493,
-      "sha256": "8eeefcacdf48f58541a651016e604055d14a992e39df98636b76495bc7244395",
-      "size": 120592136
-    },
     "pilastube/yt-fast-runtime/yt-dlp_linux_aarch64": {
       "mode": 493,
       "sha256": "0c7415263983ca1efbe424bb05f5fad44232f28d0a70375d446a25ae233990d9",
       "size": 10670672
     }
   },
-  "version": "2.1.0"
+  "version": "2.1.1"
 }

@@ -7,3 +7,6 @@ pilastube/qjs binary
 *.webp binary
 *.otf binary
 *.bgra binary
+
+pilastube/yt-fast-runtime/qwer-node text eol=lf
+pilastube/yt-dlp text eol=lf
