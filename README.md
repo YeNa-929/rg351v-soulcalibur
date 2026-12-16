@@ -41,10 +41,10 @@ $ip = Read-Host '게임기 IP 주소 입력 (RG351V 네트워크 설정에서 �
 같은 PowerShell 창에서 아래 명령어 전체를 복사하여 붙여 넣고 Enter를 누르세요. `$ip`에는 2단계에서 입력한 게임기 IP 주소가 자동으로 적용되므로 명령어를 수정할 필요가 없습니다.
 
 ```powershell
-ssh "root@$ip" 'set -e; tmp=$(mktemp -d /storage/qwer-install.XXXXXX); cd $tmp; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip.sha256; tr -d \\015 < RG351V-QWER-TUBE-v2.1.2.zip.sha256 | sha256sum -c -; mkdir -p /storage/roms/ports; unzip -o RG351V-QWER-TUBE-v2.1.2.zip -d /storage/roms/ports; chmod +x /storage/roms/ports/QWER\ TUBE.sh /storage/roms/ports/pilastube/yt-dlp /storage/roms/ports/pilastube/qjs /storage/roms/ports/pilastube/ffmpeg-linux-arm64 /storage/roms/ports/pilastube/ffmpeg-linux-arm64.qwer-original; cd /storage; rm -f $tmp/RG351V-QWER-TUBE-v2.1.2.zip $tmp/RG351V-QWER-TUBE-v2.1.2.zip.sha256; rmdir $tmp; sync; echo INSTALL_COMPLETE'
+ssh "root@$ip" 'set -e; tmp=$(mktemp -d /storage/qwer-install.XXXXXX); cd $tmp; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip.sha256; tr -d \\015 < RG351V-QWER-TUBE-v2.1.2.zip.sha256 | sha256sum -c -; mkdir -p /storage/roms/ports; unzip -o RG351V-QWER-TUBE-v2.1.2.zip -d /storage/roms/ports; echo \# ---- user overrides >> /storage/roms/ports/pilastube/device.txt; echo force_screen_width=640 >> /storage/roms/ports/pilastube/device.txt; echo force_screen_height=480 >> /storage/roms/ports/pilastube/device.txt; echo ui_scale=1.0 >> /storage/roms/ports/pilastube/device.txt; echo scale_mode=fit >> /storage/roms/ports/pilastube/device.txt; chmod +x /storage/roms/ports/QWER\ TUBE.sh /storage/roms/ports/pilastube/yt-dlp /storage/roms/ports/pilastube/qjs /storage/roms/ports/pilastube/ffmpeg-linux-arm64 /storage/roms/ports/pilastube/ffmpeg-linux-arm64.qwer-original; cd /storage; rm -f $tmp/RG351V-QWER-TUBE-v2.1.2.zip $tmp/RG351V-QWER-TUBE-v2.1.2.zip.sha256; rmdir $tmp; sync; echo INSTALL_COMPLETE'
 ```
 
-처음 SSH 접속 시 연결 확인 질문이 나오면 본인 기기 주소가 맞는지 확인한 후 `yes`를 입력하세요. `password:`가 나오면 게임기의 SSH 비밀번호를 입력하고 Enter를 누르세요. 비밀번호 입력 중 화면에 글자가 나타나지 않는 것은 정상입니다. 설치 ZIP(74.4 MB)은 PC가 아니라 기기로 직접 내려받습니다. Windows CRLF 체크섬도 LF로 정규화해 검증하며, 검증에 실패하면 압축을 풀지 않습니다. 성공하면 다운로드한 ZIP과 체크섬만 삭제됩니다. 다른 포트 게임과 기존 개인 설정은 건드리지 않습니다. 실패한 경우 출력된 오류를 확인하세요(임시 다운로드가 `/storage/qwer-install.*`에 남을 수 있습니다).
+처음 SSH 접속 시 연결 확인 질문이 나오면 본인 기기 주소가 맞는지 확인한 후 `yes`를 입력하세요. `password:`가 나오면 게임기의 SSH 비밀번호를 입력하고 Enter를 누르세요. 비밀번호 입력 중 화면에 글자가 나타나지 않는 것은 정상입니다. 설치 ZIP(74.4 MB)은 PC가 아니라 기기로 직접 내려받습니다. Windows CRLF 체크섬도 LF로 정규화해 검증하며, 검증에 실패하면 압축을 풀지 않습니다. RG351V의 실제 화면 크기인 640×480도 자동 설정합니다. 성공하면 다운로드한 ZIP과 체크섬만 삭제됩니다. 다른 포트 게임과 기존 개인 설정은 건드리지 않습니다. 실패한 경우 출력된 오류를 확인하세요(임시 다운로드가 `/storage/qwer-install.*`에 남을 수 있습니다).
 
 #### 4. 설치 완료 및 재부팅
 
@@ -123,6 +123,18 @@ ports/
 - 기존 2.1.0에서 덮어쓰는 경우 앱 종료 및 백업 후 `pilastube/node`와 `pilastube/yt-fast-runtime/`만 삭제하면 남은 구형 런타임 공간도 회수할 수 있습니다. 개인 데이터와 다른 포트 게임은 삭제하지 마세요.
 
 ## 문제 해결
+
+**화면 또는 UI가 잘리는 경우 (RG351V):** 일부 ROCKNIX 환경에서 프레임버퍼의 가상 크기 640×960을 실제 패널 크기로 잘못 읽습니다. v2.1.2 설치 ZIP을 SD 카드에 직접 푼 경우, 앱을 종료하고 `ports/pilastube/device.txt` 파일 맨 아래에 다음 줄을 추가한 뒤 실행하세요. SSH 자동 설치 명령은 이 설정을 이미 적용합니다.
+
+```ini
+# ---- user overrides
+force_screen_width=640
+force_screen_height=480
+ui_scale=1.0
+scale_mode=fit
+```
+
+기존 설정 파일과 계정 정보는 삭제할 필요가 없습니다. `main` 소스에는 RG351V 화면 크기 자동 감지 수정도 반영되어 있지만, 기존 v2.1.2 ZIP 자체는 변경하지 않았습니다.
 
 |증상|확인할 내용|
 |---|---|
