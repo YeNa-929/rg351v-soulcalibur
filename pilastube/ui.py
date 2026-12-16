@@ -627,8 +627,8 @@ class UIMixin(object):
         }
         groups = []
         for text, start, face, shade in (
-                ("ROSA", 86, (255,246,240), (139,99,148)),
-                ("TUBE", 177, (255,77,151), (144,30,91))):
+                ("ROSA", 61, (255,246,240), (139,99,148)),
+                ("TUBE", 152, (255,77,151), (144,30,91))):
             for offset, color in ((3,shade),(0,face)):
                 spans = [SDL_Rect(start+i*21+3*x, 11+3*y+offset, 3, 3)
                          for i,ch in enumerate(text)
@@ -640,35 +640,31 @@ class UIMixin(object):
     def draw_rosa(self):
         if not hasattr(self, "rosa_texture"):
             self.rosa_texture = None
-            # The 44px mip is sampled with premultiplied alpha at build time.
+            # The 38px mip is sampled with premultiplied alpha at build time.
             # This also avoids uploading a full-size PNG on a 1GB handheld.
             import sdl2
             try:
                 with open(os.path.join(SCRIPT_DIR, "rosa.bgra"), "rb") as f:
-                    data = f.read(44*44*4)
-                if len(data) == 44*44*4:
+                    data = f.read(38*38*4)
+                if len(data) == 38*38*4:
                     buf = ctypes.create_string_buffer(data)
                     surf = sdl2.SDL_CreateRGBSurfaceWithFormatFrom(
-                        buf, 44, 44, 32, 176, sdl2.SDL_PIXELFORMAT_ARGB8888)
+                        buf, 38, 38, 32, 152, sdl2.SDL_PIXELFORMAT_ARGB8888)
                     if surf:
                         self.rosa_texture = SDL_CreateTextureFromSurface(self.renderer, surf)
                         SDL_FreeSurface(surf)
             except OSError:
                 LOG("Missing header texture", "SDL")
         if self.rosa_texture:
-            SDL_RenderCopy(self.renderer, self.rosa_texture, None, SDL_Rect(33, 3, 44, 44))
+            SDL_RenderCopy(self.renderer, self.rosa_texture, None, SDL_Rect(12, 5, 38, 38))
         else:
-            self.draw_logo(36, 12, 34, 24)
+            self.draw_logo(12, 12, 34, 24)
         for color, rects in self._wordmark():
             SDL_SetRenderDrawColor(self.renderer, *color, 255)
             SDL_RenderFillRects(self.renderer, rects, len(rects))
 
     def render_header(self):
         self.draw_rect(0, 0, SCREEN_WIDTH, 50, self.C.BG_PRIMARY)
-        # v2.2: WiFi signal indicator in the top-left corner (v3.6: red
-        # when the watchdog says the INTERNET is down, interface or not)
-        self.draw_wifi_icon(10, 17)
-        # PilasTube mark + wordmark
         self.draw_rosa()
         # status (top-right, coloured)
         if self.status:
@@ -725,9 +721,9 @@ class UIMixin(object):
             cx = x + item_w // 2
             active = self.current_nav == nav_id and not self.channel_view
             if active:
-                self.rounded(cx - 16, nav_y + 2, 32, 3, self.C.TEXT_PRIMARY, 1)
+                self.rounded(cx - 16, nav_y + 1, 32, 2, self.C.TEXT_PRIMARY, 1)
             icon_color = self.C.NAV_ACTIVE if active else self.C.NAV_INACTIVE
-            icon_y = nav_y + 12
+            icon_y = nav_y + 11
             hole = self.C.NAV_BG
 
             if icon_type == "home":
@@ -802,7 +798,7 @@ class UIMixin(object):
                 self.draw_rect(cx + 3, icon_y + 10, 3, 3, icon_color)
 
             label_color = self.C.TEXT_PRIMARY if active else self.C.TEXT_TERTIARY
-            self.draw_text_centered(label, cx, nav_y + 35,
+            self.draw_text_centered(label, cx, nav_y + 31,
                            label_color, self.font_tiny)
 
     # ------------------------------------------------------------- content

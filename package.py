@@ -36,7 +36,7 @@ with zipfile.ZipFile(target) as z:
         assert hashlib.sha256(b).hexdigest()==digest
     assert b"\r" not in z.read("PilasTube.sh")
     assert b"ROSA " in z.read("pilastube/ui.py")
-    assert z.read("pilastube/rosa.png").startswith(b"\x89PNG")
+    assert len(z.read("pilastube/rosa.bgra")) == 38*38*4
     print(len(z.namelist()),"files verified")
 checksum = hashlib.sha256(target.read_bytes()).hexdigest()
 (target.parent/(target.name+".sha256")).write_bytes((checksum+"  "+target.name+"\n").encode())
