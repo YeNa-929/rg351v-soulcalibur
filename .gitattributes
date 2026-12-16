@@ -1,0 +1,8 @@
+* text=auto eol=lf
+pilastube/yt-dlp binary
+pilastube/ffmpeg-linux-arm64 binary
+pilastube/qjs binary
+*.ttf binary
+*.png binary
+*.webp binary
+*.otf binary

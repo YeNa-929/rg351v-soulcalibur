@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+pilastube/.thumb_cache/
+pilastube/logs/*.txt
+!pilastube/logs/README.txt
+pilastube/*.json
+pilastube/u_preferences.txt
+pilastube/device.txt
+pilastube/*.new
+pilastube/*.bak
+*.zip

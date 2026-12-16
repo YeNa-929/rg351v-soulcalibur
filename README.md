@@ -1,62 +1,73 @@
-# 소울칼리버 아케이드 · RG351V / ROCKNIX
+# ROSA TUBE · RG351V v1.0.0
 
-**[설치 파일 다운로드 · ROM 제외](https://github.com/YeNa-929/rg351v-soulcalibur/raw/refs/heads/main/rg351v-soulcalibur-no-rom.tar.gz)**
+Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이언트입니다. [josepilas의 PilasTube](https://github.com/josepilas/PilasTube/tree/22ce00e8218e5b6b653f8c18e57153050e68eb4d) v0.3.9를 수정했습니다. 원작 소스와 저작권 고지는 유지하며 변경된 앱 소스도 [MPL-2.0](LICENSE)으로 배포합니다. YouTube 및 Google과 제휴하지 않습니다.
 
-RG351V(RK3326)에서 첫 경기까지 확인했습니다. 실행 엔진, EGL 라이브러리, 버튼 설정, 실기 세이브가 포함됩니다. 철권 태그 설치는 필요 없습니다.
+**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v1.0.0/RG351V-PilasTube-v1.0.0.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v1.0.0)
 
-## 준비할 ROM
+> 실기 검증 전입니다. Windows의 SDL 가상 화면과 모의 입력으로 테스트했습니다. RG351V의 영상·소리, 물리 버튼, 속도, 발열, Wi-Fi 안정성, 종료 후 메뉴 복귀는 확인이 필요합니다.
 
-MAME 아케이드 **Soul Calibur (World, SOC12/VER.A2)** 의 `soulclbr.zip`을 준비하세요. 드림캐스트판은 지원하지 않습니다. 기기에 넣을 전체 경로는 아래와 같습니다.
+## 설치
 
-```text
-/storage/soulcalibur/soulclbr.zip
-```
+1. ROCKNIX에서 Wi-Fi와 날짜·시간을 확인하고 PortMaster를 설치 또는 업데이트한 뒤 한 번 실행하세요. 기기를 정상 종료하고 게임 SD 카드를 PC에 연결합니다.
+2. 위의 설치 ZIP을 받으세요. GitHub의 Source code ZIP은 설치용이 아닙니다. 기존 설치가 있다면 pilastube 폴더를 백업하세요.
+3. SD 카드의 **ports 폴더 안에 바로** 압축을 풉니다. 압축 파일 이름의 하위 폴더가 한 겹 더 생기지 않게 하세요.
 
-## 설치와 실행
+~~~text
+ports/
+├── PilasTube.sh
+└── pilastube/
+    ├── PilasTube.py
+    ├── yt-dlp
+    ├── ffmpeg-linux-arm64
+    ├── qjs
+    └── ... 나머지 파일
+~~~
 
-기존 설치가 있다면 게임을 종료하고 `/storage/soulcalibur/`를 백업하세요. 재설치하면 같은 이름의 설정과 세이브가 덮어써집니다.
+4. 카드를 안전하게 분리해 기기에 넣고 부팅합니다. 게임 목록을 갱신한 뒤 **Ports → PilasTube**를 실행하세요. 상단에는 ROSA TUBE라고 표시됩니다.
+5. X로 검색창을 열고 방향키와 A로 자모를 입력합니다. 예를 들어 ㅎ ㅏ ㄴ ㄱ ㅡ ㄹ 순으로 누르면 한글이 됩니다. 아래쪽 첫 버튼으로 한글 → ABC → 기호를 전환합니다. START로 검색하고 결과에서 A를 누르세요.
 
-1. 다운로드한 `rg351v-soulcalibur-no-rom.tar.gz`를 SFTP로 기기의 `/storage/`에 복사합니다.
-2. 기기에 SSH로 접속해 아래 명령을 실행합니다. 기기에서 직접 압축을 풀면 실행 권한과 라이브러리 링크가 유지됩니다.
+## 키 배치
 
-   ```sh
-   tar -xzf /storage/rg351v-soulcalibur-no-rom.tar.gz -C /storage
-   ```
-
-3. **`soulclbr.zip`은 이름을 바꾸거나 압축을 풀지 않고** 기기의 `/storage/soulcalibur/` 폴더에 복사합니다.
-4. 게임 목록을 갱신하거나 기기를 재시작하고 **Ports → Soul Calibur (Arcade)** 를 실행합니다.
-5. Select로 동전을 넣고 Start를 누릅니다.
-
-게임이 시작되지 않으면 `/storage/soulcalibur/rg351v-native/convert.log`를 확인하세요. 실행기가 ROM 내부 파일 9개의 크기와 CRC를 검사합니다. 버전이 다르거나 파일이 빠진 경우 ZIP 이름만 바꿔서는 실행되지 않습니다.
-
-## RG351V 키 배치
-
-공격 3개와 가드 1개를 사용합니다. 공략의 A·B·K·G는 원작의 기술 표기입니다.
-
-| 기기 버튼 | 동작 | 원작 표기 |
+|버튼|목록과 검색|영상 재생|
 |---|---|---|
-| 방향키 | 이동 | — |
-| Y | 가로 베기 | A |
-| X | 세로 베기 | B |
-| A | 발차기 | K |
-| B | 가드 | G |
-| Select | 동전 투입 | — |
-| Start | 시작 | — |
+|방향키 / 스틱|상하 선택, 좌우 탭 이동, 자판 탐색|좌우 기본 10초 이동, 아래 조작창 표시, 조작창에서 항목 이동|
+|A|확인, 재생, 글자 입력|조작창을 닫은 상태에서 일시정지·재개, 창 안에서는 선택|
+|B|취소, 뒤로|메뉴나 조작창부터 닫고 영상 종료|
+|X|검색, 자판에서 추천어|화질|
+|Y|즐겨찾기, 자판에서 한 글자 삭제|속도|
+|L1 / R1|목록 탐색|이전 / 다음 영상|
+|L2 / R2|탭 이동|30초 뒤로 / 앞으로|
+|START|영상 옵션, 자판에서 검색 실행|옵션|
+|SELECT|대기열|시각 표시|
+|START + SELECT|앱 종료|앱 종료|
 
-**종료** — Select와 Start를 함께 누르고 둘 다 뗀 뒤, 첫 입력부터 2초 안에 한 번 더 함께 누릅니다.
+실시간 방송은 탐색이 제한됩니다. [ROCKNIX SDL DB](https://github.com/ROCKNIX/distribution/blob/next/projects/ROCKNIX/packages/apps/gamecontrollerdb/config/gamecontrollerdb.txt)와 [PortMaster DB](https://github.com/PortsMaster/PortMaster-GUI/blob/main/PortMaster/gamecontrollerdb.txt)의 OpenSimHardware OSH PB 설정을 대조했습니다. USB 1209:3100 장치를 우선 선택하고 실제 SDL GUID로 매핑합니다. A/B/X/Y는 b0/1/2/3, L1/R1은 b4/5, START/SELECT는 b6/7, L2/R2는 b10/11, 방향키는 hat 0입니다. 다른 장치는 SDL 기본 설정을 따릅니다.
 
-## RG351V 실기 테스트 결과
+## 계정
 
-ROCKNIX에서 월드판으로 **스테이지 1 · 킬릭 대 소피티아**를 진행했습니다.
+로그인 없이 검색할 수 있습니다. **설정 → 계정 → YouTube 로그인**에서 코드를 받고 휴대폰이나 PC에서 [기기 인증 페이지](https://yt.be/activate)를 열어 연결할 계정과 권한을 확인하세요. 비밀번호를 게임기에 입력하지 마세요. 로그인 코드는 로그에 남기지 않습니다. 토큰은 SD 카드의 pilastube/oauth_token.json에 암호화 없이 저장됩니다. 카드 공유 전 로그아웃하고 토큰과 기록을 삭제하세요. 인증 코드 발급까지 확인했습니다. Google 승인, 구독 및 기록 동기화는 미검증이며 서비스 변경으로 제한될 수 있습니다.
 
-| 항목 | 결과 |
+## 성능과 호환성
+
+- RK3326 / ARM64 / 1GB / 640×480 기준입니다. 화면 비율을 유지하고 남는 공간은 검정으로 채웁니다. 기본 360p, 선택 240p·360p·480p입니다. H.264 우선, 출력 최대 30fps, 영상 디코더 2스레드, 프레임 대기열 3장, 기본 검색 8개입니다. 하드웨어 가속을 보장하지 않습니다.
+- 시스템에 Python 3.9 이상과 ssl·ctypes, glibc, zlib, SDL2 및 SDL2_ttf가 필요합니다. 썸네일에는 SDL2_image가 필요합니다. Python 및 SDL 네이티브 라이브러리는 포함하지 않습니다. 런처는 /storage/.config/PortMaster/control.txt를 먼저 확인합니다.
+- 포함된 ARM64 실행 파일은 [yt-dlp 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12), [FFmpeg 7.0.2](https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1), [QuickJS-ng 0.18.0](https://github.com/quickjs-ng/quickjs/releases/tag/v0.18.0)입니다. 패키징 때 세 파일의 ELF 아키텍처와 SHA-256을 검증합니다. yt-dlp 자체 업데이트도 공식 SHA2-256SUMS와 대조합니다.
+- yt-dlp SHA-256은 13bfe554bc33a4c476a57f95484ddc3003a67d57381002ce2193005b84cbb81a 입니다.
+- UI와 검색, 계정 화면은 한국어 중심이며 일부 고급 메뉴와 오류 문구는 영어입니다. [Pretendard SemiBold](https://github.com/orioncactus/pretendard)와 [나눔고딕](https://github.com/google/fonts/tree/main/ofl/nanumgothic)은 SIL OFL입니다. 폰트·PySDL2·각 실행 파일의 고지는 pilastube 폴더에 있습니다. [FFmpeg 빌드 소스](https://johnvansickle.com/ffmpeg/old-releases/), [FFmpeg 원본](https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz), [yt-dlp 배포판 라이선스](https://github.com/yt-dlp/yt-dlp#license)도 참고하세요.
+
+## 문제 해결
+
+|증상|확인할 내용|
 |---|---|
-| 화면 출력 해상도 | 640 × 480 |
-| 경기 중 에뮬레이션 속도 | 60.0 FPS |
-| 경기 중 화면 출력 | 59.9 FPS |
-| 조작 확인 | B 가드, A 발차기 등 경기 화면에서 확인 |
-| 종료 후 메뉴 | ROCKNIX 메뉴 복귀 확인 |
+|Ports에 없음|PilasTube.sh 경로와 중복 폴더를 확인하고 게임 목록을 갱신합니다.|
+|바로 메뉴로 돌아옴|pilastube/logs/simple.txt와 detailed.txt 마지막 줄을 확인합니다. Python, SDL2_ttf, 실행 권한, 저장 공간을 확인하세요.|
+|검색이나 재생 실패|기기 시간과 Wi-Fi를 확인하고 설정의 네트워크 메뉴에서 yt-dlp를 업데이트하세요. 다른 공개 영상도 시험하세요. 상한 이하 포맷이 없으면 재생하지 않습니다.|
+|소리 끊김·발열|X에서 240p로 낮추고 Y에서 1배속으로 재생하세요. 기기 음량과 오디오 출력도 확인합니다.|
+|버튼 반응 없음|외부 패드를 분리하고 재시작합니다. detailed.txt에서 pad GUID와 RG351V mapping result를 확인합니다.|
+|로그인 실패|기기 시간을 맞추고 코드를 새로 발급하세요. 계정 기능 없이도 검색을 사용할 수 있습니다.|
 
-경기 중 엔진 로그에서 연속 세 구간에 기록된 수치입니다. 화면 출력에는 반복 프레임이 포함되며 순간적인 지연도 있었습니다. 원본 압축본에 포함된 실기 로그는 재실행하면 갱신될 수 있습니다.
+로그에는 검색어와 영상 주소 등이 포함될 수 있으므로 그대로 공개하지 마세요.
 
-실행 엔진은 [무적풍화륜 E2M](https://github.com/AugenKOR/e2m-releases)의 NS12-E2M을 사용합니다.
+## 소스와 테스트
+
+[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v1.0.0)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링과 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다.
