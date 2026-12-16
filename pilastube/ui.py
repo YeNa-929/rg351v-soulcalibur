@@ -678,10 +678,10 @@ class UIMixin(object):
             cx = x + item_w // 2
             active = self.current_nav == nav_id and not self.channel_view
             if active:
-                self.rounded(cx - 35, nav_y + 5, 70, 24, self.C.YT_RED, 12)
+                self.rounded(cx - 16, nav_y + 2, 32, 3, self.C.TEXT_PRIMARY, 1)
             icon_color = self.C.NAV_ACTIVE if active else self.C.NAV_INACTIVE
             icon_y = nav_y + 12
-            hole = self.C.YT_RED if active else self.C.NAV_BG
+            hole = self.C.NAV_BG
 
             if icon_type == "home":
                 # v3.4 recommended: play button in a rounded screen
