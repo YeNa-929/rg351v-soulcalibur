@@ -24,14 +24,31 @@ Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이�
 
 ROCKNIX의 SSH 서비스를 활성화하고, PC와 기기를 같은 네트워크에 연결합니다. QWER TUBE가 실행 중이면 종료하고 기존 설치가 있다면 먼저 백업하세요. Windows 기본 OpenSSH 클라이언트가 필요하며 Git, GitHub CLI, Python은 PC에 설치하지 않아도 됩니다. 기기에 인터넷 연결과 ZIP 압축 해제에 필요한 여유 공간이 있어야 합니다.
 
+#### 1. 게임기 IP 주소 확인하기
+
+RG351V에서 START 버튼을 눌러 네트워크 설정(Network Settings)을 열고 IP 주소(IP Address)를 확인하세요. SSH 서비스도 활성화되어 있어야 합니다.
+
+#### 2. Windows PowerShell 열고 게임기 IP 주소 입력하기
+
+아래 첫 번째 명령어를 복사하여 PowerShell에 붙여 넣고 Enter를 누르세요. **`게임기 IP 주소 입력`이라는 안내가 나오면 방금 확인한 본인 게임기의 IP 주소를 숫자로 입력하세요.** 예를 들어 게임기 IP가 `192.168.0.123`이라면 `192.168.0.123`만 입력하고 Enter를 누르면 됩니다. 예시 주소를 그대로 입력하지 마세요.
+
 ```powershell
-$ip = Read-Host 'RG351V IP address'
+$ip = Read-Host '게임기 IP 주소 입력 (RG351V 네트워크 설정에서 확인)'
+```
+
+#### 3. 자동 설치 명령어 실행하기
+
+같은 PowerShell 창에서 아래 명령어 전체를 복사하여 붙여 넣고 Enter를 누르세요. `$ip`에는 2단계에서 입력한 게임기 IP 주소가 자동으로 적용되므로 명령어를 수정할 필요가 없습니다.
+
+```powershell
 ssh "root@$ip" 'set -e; tmp=$(mktemp -d /storage/qwer-install.XXXXXX); cd $tmp; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip.sha256; tr -d \\015 < RG351V-QWER-TUBE-v2.1.2.zip.sha256 | sha256sum -c -; mkdir -p /storage/roms/ports; unzip -o RG351V-QWER-TUBE-v2.1.2.zip -d /storage/roms/ports; chmod +x /storage/roms/ports/QWER\ TUBE.sh /storage/roms/ports/pilastube/yt-dlp /storage/roms/ports/pilastube/qjs /storage/roms/ports/pilastube/ffmpeg-linux-arm64 /storage/roms/ports/pilastube/ffmpeg-linux-arm64.qwer-original; cd /storage; rm -f $tmp/RG351V-QWER-TUBE-v2.1.2.zip $tmp/RG351V-QWER-TUBE-v2.1.2.zip.sha256; rmdir $tmp; sync; echo INSTALL_COMPLETE'
 ```
 
-기기 IP와 SSH 비밀번호를 입력합니다. 설치 ZIP(74.4 MB)은 PC가 아니라 기기로 직접 내려받습니다. Windows CRLF 체크섬도 LF로 정규화해 검증하며, 검증에 실패하면 압축을 풀지 않습니다. 성공하면 다운로드한 ZIP과 체크섬만 삭제됩니다. 다른 포트 게임과 기존 개인 설정은 건드리지 않습니다. 실패한 경우 출력된 오류를 확인하세요(임시 다운로드가 `/storage/qwer-install.*`에 남을 수 있습니다).
+처음 SSH 접속 시 연결 확인 질문이 나오면 본인 기기 주소가 맞는지 확인한 후 `yes`를 입력하세요. `password:`가 나오면 게임기의 SSH 비밀번호를 입력하고 Enter를 누르세요. 비밀번호 입력 중 화면에 글자가 나타나지 않는 것은 정상입니다. 설치 ZIP(74.4 MB)은 PC가 아니라 기기로 직접 내려받습니다. Windows CRLF 체크섬도 LF로 정규화해 검증하며, 검증에 실패하면 압축을 풀지 않습니다. 성공하면 다운로드한 ZIP과 체크섬만 삭제됩니다. 다른 포트 게임과 기존 개인 설정은 건드리지 않습니다. 실패한 경우 출력된 오류를 확인하세요(임시 다운로드가 `/storage/qwer-install.*`에 남을 수 있습니다).
 
-`INSTALL_COMPLETE`가 표시되면 다음 명령으로 재부팅한 뒤 Ports → QWER TUBE를 실행하세요.
+#### 4. 설치 완료 및 재부팅
+
+`INSTALL_COMPLETE`가 표시되면 설치가 완료된 것입니다. 같은 PowerShell 창에서 다음 명령어를 실행하고, 게임기가 재부팅되면 Ports → QWER TUBE를 실행하세요.
 
 ```powershell
 ssh "root@$ip" 'sync; reboot'
