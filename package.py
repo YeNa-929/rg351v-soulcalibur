@@ -63,6 +63,6 @@ def main():
         if any(n=='pilastube/node' or n.startswith('pilastube/yt-fast-runtime/') for n in z.namelist()): raise ValueError('Old heavy runtime included')
         print(len(z.namelist()),'files verified')
     for asset in (target,runtime):
-        (output/(asset.name+'.sha256')).write_text(disk_digest(asset)+'  '+asset.name+'\n',encoding='ascii')
+        (output/(asset.name+'.sha256')).write_bytes((disk_digest(asset)+'  '+asset.name+'\n').encode('ascii'))
     print(target)
 if __name__=='__main__': main()
