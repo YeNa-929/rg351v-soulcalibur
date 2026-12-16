@@ -44,6 +44,7 @@ if "--sdl" in sys.argv:
             app.handle_keyboard_select()
         assert app.search_query == "한글"
         app.render()
+        assert app.rosa_texture
         app.search_active = False
         app.is_playing = True
         app.player_seek = Mock()

@@ -640,11 +640,21 @@ class UIMixin(object):
     def draw_rosa(self):
         if not hasattr(self, "rosa_texture"):
             self.rosa_texture = None
-            if SDL_IMAGE_AVAILABLE:
-                surf = sdlimage.IMG_Load(os.path.join(SCRIPT_DIR, "rosa.png").encode())
-                if surf:
-                    self.rosa_texture = SDL_CreateTextureFromSurface(self.renderer, surf)
-                    SDL_FreeSurface(surf)
+            # The 44px mip is sampled with premultiplied alpha at build time.
+            # This also avoids uploading a full-size PNG on a 1GB handheld.
+            import sdl2
+            try:
+                with open(os.path.join(SCRIPT_DIR, "rosa.bgra"), "rb") as f:
+                    data = f.read(44*44*4)
+                if len(data) == 44*44*4:
+                    buf = ctypes.create_string_buffer(data)
+                    surf = sdl2.SDL_CreateRGBSurfaceWithFormatFrom(
+                        buf, 44, 44, 32, 176, sdl2.SDL_PIXELFORMAT_ARGB8888)
+                    if surf:
+                        self.rosa_texture = SDL_CreateTextureFromSurface(self.renderer, surf)
+                        SDL_FreeSurface(surf)
+            except OSError:
+                LOG("Missing header texture", "SDL")
         if self.rosa_texture:
             SDL_RenderCopy(self.renderer, self.rosa_texture, None, SDL_Rect(33, 3, 44, 44))
         else:

@@ -6,3 +6,4 @@ pilastube/qjs binary
 *.png binary
 *.webp binary
 *.otf binary
+*.bgra binary

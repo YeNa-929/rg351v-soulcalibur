@@ -16,6 +16,8 @@ tools = {
 files = subprocess.check_output(["git","ls-tree","-r","--name-only","HEAD","pilastube","PilasTube.sh","README.md","LICENSE"]).decode().splitlines()
 with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
     for name in files:
+        if name == "pilastube/rosa.png":
+            continue  # source art stays in git
         path = Path(name)
         if path.suffix in (".json",".pyc") or ".thumb_cache" in name or path.name in ("device.txt","u_preferences.txt"):
             raise ValueError(name)

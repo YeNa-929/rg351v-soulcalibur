@@ -8,7 +8,7 @@ Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이�
 
 ![ROSA TUBE 한글 자판](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v1.0.2/docs/keyboard.png)
 
-PC에서 SDL 가상 화면을 캡처했습니다. Windows에서는 ARM64 실행 파일의 버전을 읽지 못해 unknown으로 표시됩니다. 캐릭터와 썸네일 표시에는 SDL2_image의 PNG 및 JPEG 지원이 필요합니다.
+PC에서 SDL 가상 화면을 캡처했습니다. Windows에서는 ARM64 실행 파일의 버전을 읽지 못해 unknown으로 표시됩니다. 썸네일 표시에는 SDL2_image의 PNG 및 JPEG 지원이 필요합니다.
 
 ## 설치
 
