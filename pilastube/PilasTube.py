@@ -38,6 +38,8 @@ import ssl
 from datetime import datetime
 
 
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import rockplay
 from utils import (
     APP_VERSION,
     BTN_LTRIG,
@@ -501,7 +503,7 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         self.account_history_loading = False
         self.account_history_at = 0.0
         self._account_subs_at = 0.0
-        self.ytdlp_ver = YX.ytdlp_version(self.ytdlp_path)
+        self.ytdlp_ver = rockplay.VERSION
 
         # Status bar
         status_parts = []
@@ -841,11 +843,74 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
     # FEEDS: Trending (multi-source fallback chain), honest search
     # pagination, subscriptions, channel browsing
     # =====================================================================
+    # QWER_WARM_V1
     def _run_ytdlp(self, args, timeout=60):
-        cmd = [self.ytdlp_path] + args
-        result = subprocess.run(cmd, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE,
-                                universal_newlines=True, timeout=timeout)
+        try:
+            from qwer_warm_helper import run as _qwer_run
+        except ImportError:
+            return self._qwer_previous_run_ytdlp(args, timeout=timeout)
+        return _qwer_run(self, args, timeout, self._qwer_previous_run_ytdlp, LOG)
+
+    def _qwer_previous_run_ytdlp(self, args, timeout=60):
+        # QWER_FAST_ENGINE_V1
+        # QWER_DIRECT_ENGINE_V2
+        if "--dump-single-json" in args and "--no-playlist" in args:
+            try:
+                from qwer_direct_v2 import try_metadata as _qwer_try_metadata
+                _qwer_direct_result = _qwer_try_metadata(self, args, YX, LOG)
+                if _qwer_direct_result is not None:
+                    return _qwer_direct_result
+            except Exception as _qwer_exc:
+                LOG("DIRECT fallback reason=%s" % type(_qwer_exc).__name__, "YTDLP")
+        if "--dump-single-json" in args or "-g" in args:
+            started = time.monotonic()
+            import shutil as _qwer_shutil
+            runner = _qwer_shutil.which("systemd-run")
+            if not runner:
+                raise RuntimeError("Playback guard unavailable")
+            fast = os.path.join(SCRIPT_DIR, "yt-fast-runtime", 'yt-dlp_linux_aarch64')
+            node = os.path.join(SCRIPT_DIR, "yt-fast-runtime", "qwer-node")
+            tmp = os.path.join(SCRIPT_DIR, ".yt-fast-tmp")
+            os.makedirs(tmp, exist_ok=True)
+            if not os.access(fast, os.X_OK) or not os.access(node, os.X_OK):
+                raise RuntimeError("Fast playback runtime missing")
+            video_args = []
+            skip = False
+            for arg in args:
+                if skip:
+                    skip = False
+                    continue
+                if arg == "--js-runtimes":
+                    skip = True
+                    continue
+                if arg in ("--no-js-runtimes", "--no-warnings", "--ignore-errors"):
+                    continue
+                video_args.append(arg)
+            cmd = [runner, "--quiet", "--wait", "--pipe", "--collect",
+                   "--property=MemoryMax=384M", "--property=MemorySwapMax=0",
+                   "--property=CPUQuota=200%", "--property=Nice=5",
+                   "--property=RuntimeMaxSec=90s", "--property=TimeoutStopSec=3s",
+                   "--property=KillMode=control-group", "--working-directory=" + SCRIPT_DIR,
+                   "--setenv=HOME=/storage", "--setenv=TMPDIR=" + tmp,
+                   "--", fast, "--no-js-runtimes", "--js-runtimes", "node:" + node] + video_args
+            timeout = max(timeout, 105)
+            # QWER_VISION_FAST_V1
+            try:
+                from qwer_vision_patch import try_fast as _qwer_vision_fast
+                _qwer_vision_result = _qwer_vision_fast(self, args, cmd, YX, LOG)
+                if _qwer_vision_result is not None:
+                    return _qwer_vision_result
+            except Exception as _qwer_vision_error:
+                LOG("VISION_DIRECT helper fallback: %s" % type(_qwer_vision_error).__name__, "YTDLP")
+            result = subprocess.run(cmd, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE,
+                                    universal_newlines=True, timeout=timeout)
+            LOG("FAST metadata seconds=%.2f rc=%s" % (time.monotonic()-started, result.returncode), "YTDLP")
+            if result.returncode != 0 or not (result.stdout or "").strip():
+                tail = " | ".join((result.stderr or "").splitlines()[-3:])[:300]
+                LOG("FAST extractor error: %s" % tail, "YTDLP")
+            return result
+        result = rockplay.extract(self.ytdlp_path, args, timeout, LOG)
         # v2.2: never swallow failures silently - a nonzero exit or an
         # empty dump with stderr output is logged so logs/detailed.txt
         # always explains WHY a feed/search came back empty.
@@ -1763,8 +1828,6 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
                 ("choice", tr("settings_socket_timeout"), "socket_timeout",
                  ["10", "15", "30"]),
                 ("info", tr("settings_ytdlp_ver"), "ytdlp_ver", None),
-                ("action", tr("settings_ytdlp_update"), "ytdlp_update",
-                 None),
             ]),
             ("data", tr("sec_data"), [
                 ("action", tr("settings_clear_favorites"),
@@ -2047,59 +2110,11 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         self.need_redraw = True
 
     def _run_ytdlp_update(self):
-        if not self.ytdlp_path:
-            self.set_status(self.t("msg_no_ytdlp"), "error")
+        if os.path.isdir(os.path.join(SCRIPT_DIR, "yt-fast-runtime")):
+            self.set_status("Fast engine: PC managed", "ok")
             return
-
-        def worker():
-            try:
-                self.set_status(self.t("msg_updating"), "loading")
-                self.need_redraw = True
-                ok, msg = YX.ytdlp_self_update(
-                    self.ytdlp_path,
-                    proxy=self.prefs.get("proxy", ""))
-                self.ytdlp_ver = YX.ytdlp_version(self.ytdlp_path)
-                self.set_status(msg[:44], "ok" if ok else "error")
-                self.need_redraw = True
-            except Exception as e:
-                self.set_status("Error: %s" % str(e)[:24], "error")
-                self.need_redraw = True
-
-        run_logged_thread("update-ytdlp", worker)
-
-    # ------------------------------------------------------------------
-    # v0.3.8: background yt-dlp update check (every app open)
-    # ------------------------------------------------------------------
-    def _ytdlp_update_check(self):
-        """Compare the bundled yt-dlp with the latest GitHub release.
-
-        Runs in a daemon thread so startup is NEVER blocked (offline =
-        the check silently skips). When a newer version exists the main
-        loop shows a gamepad Yes/No popup; answering Yes reuses the exact
-        settings updater (download -> replace -> refresh version).
-        """
-        try:
-            if not self.ytdlp_path or not os.path.exists(self.ytdlp_path):
-                return
-            if self.net_offline:
-                LOG("yt-dlp update check skipped (offline)", "YTDLP")
-                return
-            current = YX.ytdlp_version(self.ytdlp_path)
-            latest = YX.ytdlp_latest_version(self.prefs.get("proxy", ""))
-            if not latest:
-                LOG("yt-dlp update check: latest version unreachable",
-                    "YTDLP")
-                return
-            if current and current not in ("unknown", "not found") and \
-                    str(latest) <= str(current):
-                LOG("yt-dlp up to date (%s)" % current, "YTDLP")
-                return
-            LOG("yt-dlp update available: %s -> %s" % (current, latest),
-                "YTDLP")
-            # hand over to the main thread - workers never touch the UI
-            self._ytdlp_update_offer = (current, latest)
-        except Exception:
-            pass
+        self.set_status("Nightly " + rockplay.VERSION + " (fixed)", "ok")
+        self.need_redraw = True
 
     def _ytdlp_maybe_show_popup(self):
         """Main-loop side: turn a finished check into the popup (idle UI
@@ -3393,14 +3408,6 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         # interrupted when the network comes back.
         self.start_net_watch()
 
-        # v0.3.8: background yt-dlp update check - once per app open,
-        # daemon thread (never blocks startup); a newer version triggers
-        # the gamepad Yes/No popup once the UI is idle.
-        if not self._ytdlp_check_started:
-            self._ytdlp_check_started = True
-            run_logged_thread("ytdlp-update-check",
-                              self._ytdlp_update_check, daemon=True)
-
         # after the wizard, auto-load the trending feed
         if self.wizard_active:
             while self.running and self.wizard_active:
@@ -3422,6 +3429,12 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
             self.load_trending()
 
         while self.running:
+            # QWER_RESIDENT_API_V1
+            try:
+                from qwer_resident_engine import tick as _qwer_resident_tick
+                _qwer_resident_tick(self, LOG)
+            except Exception:
+                pass
             while SDL_PollEvent(event):
                 if event.type == SDL_QUIT:
                     self.running = False

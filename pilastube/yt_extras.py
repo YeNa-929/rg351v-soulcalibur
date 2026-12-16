@@ -52,7 +52,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PREFS_FILE = os.path.join(SCRIPT_DIR, "u_preferences.txt")
 
 APP_NAME = "QWER TUBE"
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.1.0"
 
 # Use system trust roots, including for updates.
 # (Same behaviour as v1 of the app; only used for read-only public APIs.)
@@ -113,7 +113,7 @@ DEFAULT_PREFS = {
     "auto_load": "On",
     # playback
     "quality": "360p",
-    "video_codec": "H.264",          # v3.2: Auto / H.264 / VP9 / AV1
+    "video_codec": "Auto",          # v3.2: Auto / H.264 / VP9 / AV1
     "hwdec": "On",
     "seek_interval": "10",
     "playback_mode": "Normal",
@@ -573,7 +573,7 @@ def ytdlp_common_args(prefs, for_video=False):
     args = [
         "--ignore-config", "--cache-dir", os.path.join(SCRIPT_DIR, ".yt-dlp-cache"),
         "--no-warnings",
-        "--js-runtimes", "quickjs:" + os.path.join(SCRIPT_DIR, "qjs"),
+        "--no-js-runtimes", "--js-runtimes", "node:" + os.path.join(SCRIPT_DIR, "node"),
         "--ignore-errors",
         "--no-progress",
     ]
@@ -596,7 +596,7 @@ def ytdlp_common_args(prefs, for_video=False):
     # and even fabricates garbage titles ("Minecraft1895", "Friday0828")
     # for translated videos - verified from the device logs.
     lang = YTDLP_LANG.get(prefs.get("language", "English"), "")
-    if lang:
+    if lang and not for_video:
         args += ["--extractor-args", "youtube:lang=%s" % lang]
     if for_video:
         client = prefs.get("player_client", "Default")

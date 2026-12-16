@@ -269,6 +269,7 @@ for _cand in _SDL_LIB_CANDIDATES:
             import sdl2.sdlimage as sdlimage
             SDL_IMAGE_AVAILABLE = True
         except (ImportError, OSError):
+            sdlimage = None
             SDL_IMAGE_AVAILABLE = False
         SDL_IMPORT_ERROR = None
         break

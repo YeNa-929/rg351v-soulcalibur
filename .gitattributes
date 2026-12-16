@@ -1,6 +1,6 @@
 * text=auto eol=lf
 pilastube/yt-dlp binary
-pilastube/ffmpeg-linux-arm64 binary
+pilastube/ffmpeg-linux-arm64 text eol=lf
 pilastube/qjs binary
 *.ttf binary
 *.png binary

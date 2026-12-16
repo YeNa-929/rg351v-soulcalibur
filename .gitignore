@@ -9,3 +9,15 @@ pilastube/device.txt
 pilastube/*.new
 pilastube/*.bak
 *.zip
+
+# Local device data and runtime staging
+pilastube/.yt-dlp-cache/
+pilastube/.yt-fast-tmp/
+pilastube/*.before-*
+pilastube/*.disabled
+pilastube/*.qwer-*backup*
+pilastube/*.pyz
+pilastube/node
+pilastube/yt-fast-runtime/
+pilastube/ffmpeg-linux-arm64.qwer-original
+dist/

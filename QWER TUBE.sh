@@ -187,7 +187,7 @@ trap 'LOG "terminated by SIGTERM"; pm_tty_failed; exit 143' TERM
 # ---------------------------------------------------------------------------
 # 1. Sanity check the app folder before anything else
 # ---------------------------------------------------------------------------
-for NEED in PilasTube.py player.py ui.py auth.py utils.py yt_extras.py rg351v.py nav_icons.py gen.bgra wige.bgra; do
+for NEED in rockplay.py PilasTube.py player.py ui.py auth.py utils.py yt_extras.py rg351v.py nav_icons.py gen.bgra wige.bgra; do
     if [ ! -f "$APP_DIR/$NEED" ]; then
         LOG "FATAL: $APP_DIR/$NEED not found - bad install layout"
         SLOG "Failed to start: app folder incomplete"
@@ -236,7 +236,7 @@ fi
 if [ -n "$controlfolder" ]; then
     export LD_LIBRARY_PATH="$controlfolder/libs:$controlfolder/utils/lib:$LD_LIBRARY_PATH"
     export PYTHONPATH="$APP_DIR:$controlfolder/exlibs:$controlfolder/pylibs:$controlfolder/libs:$PYTHONPATH"
-    export PYSDL2_DLL_PATH="$controlfolder/libs"
+    export PYSDL2_DLL_PATH="/usr/lib"
 else
     export PYTHONPATH="$APP_DIR:$PYTHONPATH"
 fi
@@ -258,7 +258,8 @@ else
 fi
 
 export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
-chmod +x "$APP_DIR/ffmpeg-linux-arm64" "$APP_DIR/qjs" 2>/dev/null
+chmod +x "$APP_DIR/ffmpeg-linux-arm64" "$APP_DIR/node" 2>/dev/null
+chmod +x "$APP_DIR/ffmpeg-linux-arm64.qwer-original" "$APP_DIR/yt-fast-runtime/yt-dlp_linux_aarch64" "$APP_DIR/yt-fast-runtime/qwer-node" 2>/dev/null
 # make sure bundled tools are executable
 chmod +x "$APP_DIR/yt-dlp" 2>/dev/null
 [ -n "${ESUDO:-}" ] && $ESUDO chmod +x "$APP_DIR/yt-dlp" 2>/dev/null
@@ -335,11 +336,11 @@ if ! python3 -c 'import ssl, ctypes, sys; assert sys.version_info >= (3, 9)' >> 
     pm_tty_failed
     exit 1
 fi
-for tool in yt-dlp ffmpeg-linux-arm64 qjs; do
+for tool in yt-dlp ffmpeg-linux-arm64 node; do
     [ -x "$APP_DIR/$tool" ] || SLOG "Missing executable: $tool"
 done
 
-${RUN_CMD:-} python3 -u "$APP_DIR/PilasTube.py" >> "$DETAILED" 2>&1
+${RUN_CMD:-} python3 -B -X pycache_prefix=/tmp/qwer-clean-$$ -u "$APP_DIR/PilasTube.py" >> "$DETAILED" 2>&1
 RC=$?
 
 LOG "app exited with code $RC"

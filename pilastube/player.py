@@ -1081,7 +1081,14 @@ class PlayerMixin(object):
                     "--no-playlist", "--dump-single-json", video.url]
                 result = self._run_ytdlp(args, timeout=60)
                 if result.returncode != 0 or not (result.stdout or "").strip():
-                    raise RuntimeError("metadata failed")
+                    err = (result.stderr or "").lower()
+                    if "bot" in err or "봇" in err:
+                        raise RuntimeError("YouTube 인증 필요")
+                    if "memory" in err or "oom" in err:
+                        raise RuntimeError("메모리 한도 초과")
+                    if "timed out" in err or "timeout" in err:
+                        raise RuntimeError("추출 시간 초과")
+                    raise RuntimeError("영상 정보 추출 실패")
                 info = json.loads(result.stdout.strip().split("\n")[0])
 
                 video_url, audio_url, height, note = YX.select_formats(
