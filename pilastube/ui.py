@@ -613,43 +613,44 @@ class UIMixin(object):
 
     @staticmethod
     @lru_cache(maxsize=1)
-    def _rosa_pixels():
-        # Original 20 x 20 pixel portrait. Batch each colour once at 2x.
-        art = (
-            "..........dd........",
-            ".........dpd........",
-            "......ddddd...dd..dd",
-            "....ddpppppdddrwddrd",
-            "...dpppppppppdrerrrd",
-            "..dpphhhhpppppdrerd.",
-            "..dphppppppppppdrpd.",
-            ".dppppppppppppppppd.",
-            ".dppspppppspppspppd.",
-            ".dppspfpspfpsffpspd.",
-            ".dpsffpsffffsfffspd.",
-            ".dpsfdddfffffdddfpd.",
-            "dppsfwdwfffffwdwfsd.",
-            "dpsffdedfffffdedffsd",
-            "dpsfbbeffffffebbffsd",
-            "dppsfbbffrrfffbbfspd",
-            ".dppdsfffffffffsdppd",
-            ".dsd..ddfffffdd..dsd",
-            "..d...dwwrrrwwd...d.",
-            ".....dsswrerwssd....",
-        )
-        palette = dict(d=(67,32,65), p=(255,134,171), h=(255,203,216),
-                       s=(194,67,114), f=(255,228,208), b=(255,155,152),
-                       r=(246,41,82), e=(149,79,163), w=(255,255,255))
+    def _wordmark():
+        # ROSA TUBE: custom 6x8 block letters, one shared pixel grid.
+        glyphs = {
+            "R": (62,63,51,51,62,60,54,51),
+            "O": (30,63,51,51,51,51,63,30),
+            "S": (31,63,48,62,31,3,63,62),
+            "A": (12,30,51,51,63,63,51,51),
+            "T": (63,63,12,12,12,12,12,12),
+            "U": (51,51,51,51,51,51,63,30),
+            "B": (62,63,51,62,62,51,63,62),
+            "E": (63,63,48,62,62,48,63,63),
+        }
         groups = []
-        for key, rgb in palette.items():
-            pixels = [SDL_Rect(32+2*x, 4+2*y, 2, 2) for y,row in enumerate(art)
-                      for x,c in enumerate(row) if c == key]
-            groups.append((rgb,(SDL_Rect * len(pixels))(*pixels)))
+        for text, start, face, shade in (
+                ("ROSA", 86, (255,246,240), (139,99,148)),
+                ("TUBE", 177, (255,77,151), (144,30,91))):
+            for offset, color in ((3,shade),(0,face)):
+                spans = [SDL_Rect(start+i*21+3*x, 11+3*y+offset, 3, 3)
+                         for i,ch in enumerate(text)
+                         for y,row in enumerate(glyphs[ch])
+                         for x in range(6) if row & (32 >> x)]
+                groups.append((color, (SDL_Rect * len(spans))(*spans)))
         return groups
 
     def draw_rosa(self):
-        for rgb, rects in self._rosa_pixels():
-            SDL_SetRenderDrawColor(self.renderer, *rgb, 255)
+        if not hasattr(self, "rosa_texture"):
+            self.rosa_texture = None
+            if SDL_IMAGE_AVAILABLE:
+                surf = sdlimage.IMG_Load(os.path.join(SCRIPT_DIR, "rosa.png").encode())
+                if surf:
+                    self.rosa_texture = SDL_CreateTextureFromSurface(self.renderer, surf)
+                    SDL_FreeSurface(surf)
+        if self.rosa_texture:
+            SDL_RenderCopy(self.renderer, self.rosa_texture, None, SDL_Rect(33, 3, 44, 44))
+        else:
+            self.draw_logo(36, 12, 34, 24)
+        for color, rects in self._wordmark():
+            SDL_SetRenderDrawColor(self.renderer, *color, 255)
             SDL_RenderFillRects(self.renderer, rects, len(rects))
 
     def render_header(self):
@@ -659,11 +660,6 @@ class UIMixin(object):
         self.draw_wifi_icon(10, 17)
         # PilasTube mark + wordmark
         self.draw_rosa()
-        w1 = self.draw_text("ROSA ", 78, 13, self.C.TEXT_PRIMARY,
-                            self.font_large)
-        self.draw_text("TUBE", 78 + w1 + 1, 13, self.C.YT_RED,
-                       self.font_large)
-
         # status (top-right, coloured)
         if self.status:
             color = self.C.STATUS_SUCCESS
@@ -671,7 +667,7 @@ class UIMixin(object):
                 color = self.C.STATUS_LOADING
             elif self.status_type == "error":
                 color = self.C.STATUS_ERROR
-            self.draw_text(self.status[:38], SCREEN_WIDTH - 12 - self.measure(self.status[:38], self.font_tiny),
+            self.draw_text(self.status[:26], SCREEN_WIDTH - 12 - self.measure(self.status[:26], self.font_tiny),
                            6, color, self.font_tiny)
 
         # queue badge
@@ -682,7 +678,7 @@ class UIMixin(object):
         # channel view title
         if self.channel_view:
             ch = self.channel_view.get("title", "") or self.t("channel_title")
-            self.draw_text("> %s" % ch[:24], 210, 20, self.C.TEXT_SECONDARY,
+            self.draw_text("> %s" % ch[:22], 272, 24, self.C.TEXT_SECONDARY,
                            self.font_small)
         self.draw_rect(0, 49, SCREEN_WIDTH, 1, self.C.DIVIDER)
 

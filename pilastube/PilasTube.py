@@ -3513,6 +3513,8 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         except Exception:
             pass
 
+        if getattr(self, "rosa_texture", None):
+            SDL_DestroyTexture(self.rosa_texture)
         if self.font:
             ttf.TTF_CloseFont(self.font)
         if self.font_large:
