@@ -203,7 +203,7 @@ trap 'LOG "terminated by SIGTERM"; pm_tty_failed; exit 143' TERM
 # ---------------------------------------------------------------------------
 # 1. Sanity check the app folder before anything else
 # ---------------------------------------------------------------------------
-for NEED in PilasTube.py player.py ui.py auth.py utils.py yt_extras.py rg351v.py; do
+for NEED in PilasTube.py player.py ui.py auth.py utils.py yt_extras.py rg351v.py nav_icons.py; do
     if [ ! -f "$APP_DIR/$NEED" ]; then
         LOG "FATAL: $APP_DIR/$NEED not found - bad install layout"
         SLOG "Failed to start: app folder incomplete"

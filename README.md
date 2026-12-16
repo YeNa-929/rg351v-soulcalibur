@@ -1,12 +1,12 @@
-# ROSA TUBE · RG351V v1.0.4
+# ROSA TUBE · RG351V v1.0.5
 
 Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이언트입니다. [josepilas의 PilasTube](https://github.com/josepilas/PilasTube/tree/22ce00e8218e5b6b653f8c18e57153050e68eb4d) v0.3.9를 수정했습니다. 원작 소스와 저작권 고지는 유지하며 변경된 앱 소스도 [MPL-2.0](LICENSE)으로 배포합니다. YouTube 및 Google과 제휴하지 않습니다.
 
-**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v1.0.4/RG351V-PilasTube-v1.0.4.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v1.0.4)
+**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v1.0.5/RG351V-PilasTube-v1.0.5.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v1.0.5)
 
 > 실기 검증 전입니다. Windows의 SDL 가상 화면과 모의 입력으로 테스트했습니다. RG351V의 영상·소리, 물리 버튼, 속도, 발열, Wi-Fi 안정성, 종료 후 메뉴 복귀는 확인이 필요합니다.
 
-![ROSA TUBE 한글 자판](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v1.0.4/docs/keyboard.png)
+![ROSA TUBE 한글 자판](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v1.0.5/docs/keyboard.png)
 
 PC에서 SDL 가상 화면을 캡처했습니다. 상단에는 일반 상태 문구를 숨기고 오류만 표시합니다. 썸네일 표시에는 SDL2_image의 PNG 및 JPEG 지원이 필요합니다.
 
@@ -74,4 +74,4 @@ ports/
 
 ## 소스와 테스트
 
-[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v1.0.4)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링과 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다.
+[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v1.0.5)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링과 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다.

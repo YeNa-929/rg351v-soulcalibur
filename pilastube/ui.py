@@ -685,6 +685,7 @@ class UIMixin(object):
         self.draw_rect(0, 49, SCREEN_WIDTH, 1, self.C.DIVIDER)
 
     def render_navigation(self):
+        import nav_icons
         nav_y = SCREEN_HEIGHT - 55
         help_y = nav_y - 18
         self.draw_rect(0, help_y, SCREEN_WIDTH, 18, self.C.BG_SECONDARY)
@@ -718,83 +719,9 @@ class UIMixin(object):
             active = self.current_nav == nav_id and not self.channel_view
             if active:
                 self.rounded(cx - 16, nav_y + 1, 32, 2, self.C.YT_RED, 1)
-            icon_color = self.C.NAV_ACTIVE if active else self.C.NAV_INACTIVE
-            icon_y = nav_y + 11
-            hole = self.C.NAV_BG
-
-            if icon_type == "home":
-                # v3.4 recommended: play button in a rounded screen
-                self.draw_rect(cx - 6, icon_y, 12, 13, icon_color)
-                self.draw_rect(cx - 4, icon_y + 2, 8, 9, hole)
-                # play triangle (rows grow then shrink)
-                self.draw_rect(cx - 1, icon_y + 4, 4, 5, icon_color)
-                self.draw_rect(cx - 2, icon_y + 5, 6, 3, icon_color)
-            elif icon_type == "subs":
-                # bell
-                self.draw_rect(cx - 4, icon_y + 1, 8, 2, icon_color)
-                self.draw_rect(cx - 5, icon_y + 3, 10, 5, icon_color)
-                self.draw_rect(cx - 4, icon_y + 8, 8, 2, icon_color)
-                self.draw_rect(cx - 6, icon_y + 3, 2, 4, icon_color)
-                self.draw_rect(cx + 4, icon_y + 3, 2, 4, icon_color)
-                self.draw_rect(cx - 1, icon_y + 11, 2, 3, icon_color)
-            elif icon_type == "search":
-                self.draw_rect(cx - 3, icon_y, 6, 2, icon_color)
-                self.draw_rect(cx - 5, icon_y + 2, 2, 2, icon_color)
-                self.draw_rect(cx + 3, icon_y + 2, 2, 2, icon_color)
-                self.draw_rect(cx - 6, icon_y + 4, 2, 4, icon_color)
-                self.draw_rect(cx + 4, icon_y + 4, 2, 4, icon_color)
-                self.draw_rect(cx - 5, icon_y + 8, 2, 2, icon_color)
-                self.draw_rect(cx + 3, icon_y + 8, 2, 2, icon_color)
-                self.draw_rect(cx - 3, icon_y + 10, 6, 2, icon_color)
-                self.draw_rect(cx + 4, icon_y + 11, 3, 2, icon_color)
-                self.draw_rect(cx + 6, icon_y + 13, 3, 2, icon_color)
-            elif icon_type == "categories":
-                # v3.4 categories: 2x3 grid (YouTube Explore style)
-                self.draw_rect(cx - 5, icon_y + 1, 4, 4, icon_color)
-                self.draw_rect(cx + 1, icon_y + 1, 4, 4, icon_color)
-                self.draw_rect(cx - 5, icon_y + 7, 4, 4, icon_color)
-                self.draw_rect(cx + 1, icon_y + 7, 4, 4, icon_color)
-                self.draw_rect(cx - 5, icon_y + 13, 10, 2, icon_color)
-            elif icon_type == "favorites":
-                # kept for other renderers that still ask for it
-                self.draw_rect(cx - 5, icon_y + 2, 4, 4, icon_color)
-                self.draw_rect(cx + 1, icon_y + 2, 4, 4, icon_color)
-                self.draw_rect(cx - 6, icon_y + 3, 2, 3, icon_color)
-                self.draw_rect(cx + 4, icon_y + 3, 2, 3, icon_color)
-                self.draw_rect(cx - 4, icon_y + 1, 2, 2, icon_color)
-                self.draw_rect(cx + 2, icon_y + 1, 2, 2, icon_color)
-                self.draw_rect(cx - 6, icon_y + 5, 12, 3, icon_color)
-                self.draw_rect(cx - 5, icon_y + 8, 10, 2, icon_color)
-                self.draw_rect(cx - 4, icon_y + 10, 8, 2, icon_color)
-                self.draw_rect(cx - 3, icon_y + 12, 6, 1, icon_color)
-                self.draw_rect(cx - 2, icon_y + 13, 4, 1, icon_color)
-                self.draw_rect(cx - 1, icon_y + 14, 2, 1, icon_color)
-            elif icon_type == "history":
-                self.draw_rect(cx - 3, icon_y, 6, 2, icon_color)
-                self.draw_rect(cx - 5, icon_y + 2, 2, 2, icon_color)
-                self.draw_rect(cx + 3, icon_y + 2, 2, 2, icon_color)
-                self.draw_rect(cx - 6, icon_y + 4, 2, 6, icon_color)
-                self.draw_rect(cx + 4, icon_y + 4, 2, 6, icon_color)
-                self.draw_rect(cx - 5, icon_y + 10, 2, 2, icon_color)
-                self.draw_rect(cx + 3, icon_y + 10, 2, 2, icon_color)
-                self.draw_rect(cx - 3, icon_y + 12, 6, 2, icon_color)
-                self.draw_rect(cx - 1, icon_y + 6, 2, 2, icon_color)
-                self.draw_rect(cx - 1, icon_y + 3, 2, 3, icon_color)
-                self.draw_rect(cx + 1, icon_y + 6, 3, 2, icon_color)
-            elif icon_type == "settings":
-                self.draw_rect(cx - 3, icon_y + 4, 6, 6, icon_color)
-                self.draw_rect(cx - 1, icon_y + 6, 2, 2, hole)
-                self.draw_rect(cx - 2, icon_y, 4, 4, icon_color)
-                self.draw_rect(cx - 2, icon_y + 10, 4, 4, icon_color)
-                self.draw_rect(cx - 7, icon_y + 5, 4, 4, icon_color)
-                self.draw_rect(cx + 3, icon_y + 5, 4, 4, icon_color)
-                self.draw_rect(cx - 6, icon_y + 1, 3, 3, icon_color)
-                self.draw_rect(cx + 3, icon_y + 1, 3, 3, icon_color)
-                self.draw_rect(cx - 6, icon_y + 10, 3, 3, icon_color)
-                self.draw_rect(cx + 3, icon_y + 10, 3, 3, icon_color)
-
+            nav_icons.draw(self.renderer, icon_type, cx, nav_y + 6, active)
             label_color = self.C.TEXT_PRIMARY if active else self.C.TEXT_TERTIARY
-            self.draw_text_centered(label, cx, nav_y + 31,
+            self.draw_text_centered(label, cx, nav_y + 33,
                            label_color, self.font_small)
 
     # ------------------------------------------------------------- content
