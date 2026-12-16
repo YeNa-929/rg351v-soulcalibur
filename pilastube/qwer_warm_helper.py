@@ -124,7 +124,7 @@ def warm(args):
         if a in ('--no-js-runtimes', '--no-warnings', '--ignore-errors'):
             continue
         cleaned.append(a)
-    cleaned = ['--no-js-runtimes', '--js-runtimes', 'node:' + str(BASE / 'yt-fast-runtime' / 'qwer-node')] + cleaned
+    cleaned = ['--no-js-runtimes', '--js-runtimes', 'quickjs:' + str(BASE / 'qjs')] + cleaned
     _proc.stdin.write(json.dumps(cleaned).encode('utf-8') + b'\n'); _proc.stdin.flush()
     reply = receive(65)
     if not reply.get('ok') or not usable(reply.get('info')):

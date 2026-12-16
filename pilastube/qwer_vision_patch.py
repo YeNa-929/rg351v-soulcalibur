@@ -16,8 +16,8 @@ APP = Path('/storage/roms/ports/pilastube')
 TARGET = APP / 'PilasTube.py'
 BACKUP = APP / 'PilasTube.py.qwer-vision-before'
 HELPER = APP / 'qwer_vision_patch.py'
-FAST = APP / 'yt-fast-runtime' / 'yt-dlp_linux_aarch64'
-NODE = APP / 'yt-fast-runtime' / 'qwer-node'
+FAST = APP / 'yt-dlp'
+NODE = APP / 'qjs'
 MARK = '# QWER_VISION_FAST_V1'
 URL = 'https://www.youtube.com/watch?v=1dzoJvvjrm8'
 BASELINE = 45.40  # fastest baseline supplied by user
@@ -195,7 +195,7 @@ def benchmark():
              '--property=Nice=5','--property=RuntimeMaxSec=30s','--property=TimeoutStopSec=3s',
              '--property=KillMode=control-group','--working-directory='+str(APP),'--setenv=HOME=/storage',
              '--setenv=TMPDIR='+d,'--',str(FAST),'--ignore-config','--verbose','--cache-dir',str(APP/'.yt-dlp-cache'),
-             '--no-progress','--socket-timeout','15','--no-js-runtimes','--js-runtimes','node:'+str(NODE),
+             '--no-progress','--socket-timeout','15','--no-js-runtimes','--js-runtimes','quickjs:'+str(NODE),
              '--no-playlist','--dump-single-json','--extractor-args','youtube:player_client=visionos;skip=hls',URL]
         t=time.monotonic(); print('TEST visionos_skip_hls',flush=True)
         with tempfile.TemporaryFile(dir=d) as f:

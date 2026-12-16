@@ -868,8 +868,8 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
             runner = _qwer_shutil.which("systemd-run")
             if not runner:
                 raise RuntimeError("Playback guard unavailable")
-            fast = os.path.join(SCRIPT_DIR, "yt-fast-runtime", 'yt-dlp_linux_aarch64')
-            node = os.path.join(SCRIPT_DIR, "yt-fast-runtime", "qwer-node")
+            fast = os.path.join(SCRIPT_DIR, "yt-dlp")
+            node = os.path.join(SCRIPT_DIR, "qjs")
             tmp = os.path.join(SCRIPT_DIR, ".yt-fast-tmp")
             os.makedirs(tmp, exist_ok=True)
             if not os.access(fast, os.X_OK) or not os.access(node, os.X_OK):
@@ -892,7 +892,7 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
                    "--property=RuntimeMaxSec=90s", "--property=TimeoutStopSec=3s",
                    "--property=KillMode=control-group", "--working-directory=" + SCRIPT_DIR,
                    "--setenv=HOME=/storage", "--setenv=TMPDIR=" + tmp,
-                   "--", fast, "--no-js-runtimes", "--js-runtimes", "node:" + node] + video_args
+                   "--", fast, "--no-js-runtimes", "--js-runtimes", "quickjs:" + node] + video_args
             timeout = max(timeout, 105)
             # QWER_VISION_FAST_V1
             try:
@@ -2110,7 +2110,7 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         self.need_redraw = True
 
     def _run_ytdlp_update(self):
-        if os.path.isdir(os.path.join(SCRIPT_DIR, "yt-fast-runtime")):
+        if os.path.isfile(os.path.join(SCRIPT_DIR, "qwer-resident.pyz")):
             self.set_status("Fast engine: PC managed", "ok")
             return
         self.set_status("Nightly " + rockplay.VERSION + " (fixed)", "ok")

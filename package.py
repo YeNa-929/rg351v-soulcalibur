@@ -2,11 +2,11 @@
 import hashlib, json, stat, subprocess, sys, zipfile
 from pathlib import Path, PurePosixPath
 
-VERSION = '2.1.1'
+VERSION = '2.1.2'
 ROOT = Path(__file__).resolve().parent
 REPO = 'YeNa-929/rg351v-youtube'
-RUNTIME = 'QWER-TUBE-runtime-v2.1.1.zip'
-OUT = 'RG351V-QWER-TUBE-v2.1.1.zip'
+RUNTIME = 'QWER-TUBE-runtime-v2.1.2.zip'
+OUT = 'RG351V-QWER-TUBE-v2.1.2.zip'
 
 def git(*args): return subprocess.check_output(['git','-C',str(ROOT),*args])
 def digest(data): return hashlib.sha256(data).hexdigest()
@@ -52,16 +52,15 @@ def main():
             data=r.read(name)
             if len(data)!=rec['size'] or digest(data)!=rec['sha256']: raise ValueError('Runtime file mismatch: '+name)
             entry(z,name,data,rec['mode']); seen.add(name)
-    required={'QWER TUBE.sh','pilastube/PilasTube.py','pilastube/rockplay.py','pilastube/qwer_resident_engine.py','pilastube/qwer_vision_patch.py','pilastube/qwer-resident.pyz','pilastube/ffmpeg-linux-arm64','pilastube/ffmpeg-linux-arm64.qwer-original','pilastube/node','pilastube/node.LICENSE','pilastube/yt-dlp','pilastube/qjs','pilastube/yt-fast-runtime/yt-dlp_linux_aarch64','pilastube/yt-fast-runtime/qwer-node'}
+    required={'QWER TUBE.sh','pilastube/PilasTube.py','pilastube/rockplay.py','pilastube/qwer_resident_engine.py','pilastube/qwer_vision_patch.py','pilastube/qwer-resident.pyz','pilastube/ffmpeg-linux-arm64','pilastube/ffmpeg-linux-arm64.qwer-original','pilastube/yt-dlp','pilastube/qjs'}
     with zipfile.ZipFile(target) as z:
         if not required.issubset(z.namelist()) or z.testzip() is not None: raise RuntimeError('Install ZIP verification failed')
-        for name in ('pilastube/node','pilastube/qjs','pilastube/ffmpeg-linux-arm64.qwer-original','pilastube/yt-fast-runtime/yt-dlp_linux_aarch64'):
+        for name in ('pilastube/yt-dlp','pilastube/qjs','pilastube/ffmpeg-linux-arm64.qwer-original'):
             with z.open(name) as f: b=f.read(20)
             if b[:5]!=b'\x7fELF\x02' or b[18:20]!=bytes([183,0]): raise ValueError('Not AArch64 ELF: '+name)
         if len(z.read('pilastube/gen.bgra'))!=90*60*4 or len(z.read('pilastube/wige.bgra'))!=60*60*4: raise ValueError('Theme icon dimensions')
         if not z.read('pilastube/ffmpeg-linux-arm64').startswith(b'#!/bin/sh'): raise ValueError('Missing FFmpeg wrapper')
-        if z.read('pilastube/yt-fast-runtime/qwer-node') != b'#!/bin/sh\nexec "$(dirname "$0")/../node" "$@"\n' or not ((z.getinfo('pilastube/yt-fast-runtime/qwer-node').external_attr >> 16) & 0o111): raise ValueError('Invalid runtime wrapper: '+'pilastube/yt-fast-runtime/qwer-node')
-        if z.read('pilastube/yt-dlp') != b'#!/bin/sh\nexec "$(dirname "$0")/yt-fast-runtime/yt-dlp_linux_aarch64" "$@"\n' or not ((z.getinfo('pilastube/yt-dlp').external_attr >> 16) & 0o111): raise ValueError('Invalid runtime wrapper: '+'pilastube/yt-dlp')
+        if any(n=='pilastube/node' or n.startswith('pilastube/yt-fast-runtime/') for n in z.namelist()): raise ValueError('Old heavy runtime included')
         print(len(z.namelist()),'files verified')
     for asset in (target,runtime):
         (output/(asset.name+'.sha256')).write_text(disk_digest(asset)+'  '+asset.name+'\n',encoding='ascii')

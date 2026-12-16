@@ -258,8 +258,8 @@ else
 fi
 
 export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
-chmod +x "$APP_DIR/ffmpeg-linux-arm64" "$APP_DIR/node" 2>/dev/null
-chmod +x "$APP_DIR/ffmpeg-linux-arm64.qwer-original" "$APP_DIR/yt-fast-runtime/yt-dlp_linux_aarch64" "$APP_DIR/yt-fast-runtime/qwer-node" 2>/dev/null
+chmod +x "$APP_DIR/ffmpeg-linux-arm64" "$APP_DIR/qjs" 2>/dev/null
+chmod +x "$APP_DIR/ffmpeg-linux-arm64.qwer-original" 2>/dev/null
 # make sure bundled tools are executable
 chmod +x "$APP_DIR/yt-dlp" 2>/dev/null
 [ -n "${ESUDO:-}" ] && $ESUDO chmod +x "$APP_DIR/yt-dlp" 2>/dev/null
@@ -336,7 +336,7 @@ if ! python3 -c 'import ssl, ctypes, sys; assert sys.version_info >= (3, 9)' >> 
     pm_tty_failed
     exit 1
 fi
-for tool in yt-dlp ffmpeg-linux-arm64 node; do
+for tool in yt-dlp ffmpeg-linux-arm64 qjs; do
     [ -x "$APP_DIR/$tool" ] || SLOG "Missing executable: $tool"
 done
 
