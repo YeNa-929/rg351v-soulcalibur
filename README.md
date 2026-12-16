@@ -20,6 +20,8 @@ Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이�
 
 ### Windows PowerShell에서 SSH로 바로 설치 (SD 카드 분리 불필요)
 
+> **필수 조건: RG351V가 인터넷에 연결된 Wi-Fi에 접속되어 있을 때만 이 설치 방법을 사용할 수 있습니다.** PC도 기기와 같은 네트워크에 연결되어 있어야 합니다. Wi-Fi 연결이 불가능하면 아래의 SD 카드 수동 설치 방법을 이용하세요.
+
 ROCKNIX의 SSH 서비스를 활성화하고, PC와 기기를 같은 네트워크에 연결합니다. QWER TUBE가 실행 중이면 종료하고 기존 설치가 있다면 먼저 백업하세요. Windows 기본 OpenSSH 클라이언트가 필요하며 Git, GitHub CLI, Python은 PC에 설치하지 않아도 됩니다. 기기에 인터넷 연결과 ZIP 압축 해제에 필요한 여유 공간이 있어야 합니다.
 
 ```powershell
