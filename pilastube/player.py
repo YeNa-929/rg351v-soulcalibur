@@ -1155,7 +1155,7 @@ class PlayerMixin(object):
                 # --- subtitles ---
                 want_subs = PLAYER_IS_MPV or USE_BUILTIN_PLAYER
                 if want_subs:
-                    sub_pref = self.prefs.get("subtitles", "Auto")
+                    sub_pref = self.prefs.get("subtitles", "Off")
                     if sub_pref == "Auto":
                         sub_pref = YX.SUB_LANG_MAP.get(
                             self.prefs.get("language", "English")) or "Auto"

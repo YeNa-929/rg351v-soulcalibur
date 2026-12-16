@@ -2,11 +2,12 @@
 import hashlib, json, stat, subprocess, sys, zipfile
 from pathlib import Path, PurePosixPath
 
-VERSION = '2.1.2'
+VERSION = '2.1.4'
+RUNTIME_TAG = 'v2.1.2'
 ROOT = Path(__file__).resolve().parent
 REPO = 'YeNa-929/rg351v-youtube'
 RUNTIME = 'QWER-TUBE-runtime-v2.1.2.zip'
-OUT = 'RG351V-QWER-TUBE-v2.1.2.zip'
+OUT = 'RG351V-QWER-TUBE-v2.1.4.zip'
 
 def git(*args): return subprocess.check_output(['git','-C',str(ROOT),*args])
 def digest(data): return hashlib.sha256(data).hexdigest()
@@ -28,7 +29,7 @@ def main():
     manifest=json.loads(git('show','HEAD:runtime-manifest.json'))
     runtime=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else output/RUNTIME
     if not runtime.is_file():
-        subprocess.run(['gh','release','download','v'+VERSION,'--repo',REPO,'--pattern',RUNTIME,'--dir',str(output)],check=True)
+        subprocess.run(['gh','release','download',RUNTIME_TAG,'--repo',REPO,'--pattern',RUNTIME,'--dir',str(output)],check=True)
     if not runtime.is_file() or disk_digest(runtime)!=manifest['archive_sha256']: raise RuntimeError('Runtime ZIP checksum mismatch')
     target=output/OUT; seen=set()
     with zipfile.ZipFile(runtime) as r, zipfile.ZipFile(target,'w',allowZip64=True) as z:

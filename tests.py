@@ -13,6 +13,7 @@ for keys, expected in (("ㅎㅏㄴㄱㅜㄱㅇㅓ","한국어"), ("ㄱㅗㅏㅇ�
     assert reduce(rg.append_key, keys, "") == expected
 assert y.DEFAULT_PREFS["quality"] == "360p"
 assert y.DEFAULT_PREFS["video_codec"] == "Auto"
+assert y.DEFAULT_PREFS["subtitles"] == "Off"
 formats = [dict(url=str(n), height=n, vcodec="avc1", acodec="aac") for n in (240,360,480,720)]
 info = {"formats": formats}
 for quality, height in (("360p",360),("480p",480),("720p",480),("240p",240)):

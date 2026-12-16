@@ -119,6 +119,8 @@ pm_write_device_txt() {
     fh="$(cut -d, -f2 /sys/class/graphics/fb0/virtual_size 2>/dev/null || true)"
     case "$fw" in ''|*[!0-9]*) fw=640;; esac
     case "$fh" in ''|*[!0-9]*) fh=480;; esac
+    # RG351V LCD is 640x480; fb0 virtual_size may be double buffered.
+    fw=640; fh=480
     local dname="PortMaster handheld"
     [ -r /sys/firmware/devicetree/base/model ] && \
         dname="$(tr -d '\000' < /sys/firmware/devicetree/base/model | head -c 40)"
@@ -155,10 +157,10 @@ pm_write_device_txt() {
         echo "updated=$(date '+%Y-%m-%d %H:%M:%S')"
         echo ""
         echo "# ---- user overrides (uncomment a line to change it)"
-        echo "#force_screen_width=640"
-        echo "#force_screen_height=480"
-        echo "#ui_scale=1.5"
-        echo "#scale_mode=fit"
+        echo "force_screen_width=640"
+        echo "force_screen_height=480"
+        echo "ui_scale=1.0"
+        echo "scale_mode=fit"
     } > "$f" 2>/dev/null || true
     LOG "device.txt written on first boot (${fw}x${fh}, fb probe)"
 }
@@ -257,7 +259,7 @@ else
     LOG "created XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR (mode 700)"
 fi
 
-export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 QWER_RG351V=1
 chmod +x "$APP_DIR/ffmpeg-linux-arm64" "$APP_DIR/qjs" 2>/dev/null
 chmod +x "$APP_DIR/ffmpeg-linux-arm64.qwer-original" 2>/dev/null
 # make sure bundled tools are executable
@@ -301,7 +303,7 @@ elif [ -c "$DRM_CARD" ] && [ ! -w "$DRM_CARD" ]; then
         LOG "WARN: $DRM_CARD not writable by $(id -un) - using sudo fallback"
         LOG "       (video OK, audio may be silent)"
         SLOG "Warning: running as root - sound may not work"
-        RUN_CMD="$ESUDO --preserve-env=PATH,PYTHONPATH,PYSDL2_DLL_PATH,LD_LIBRARY_PATH,XDG_RUNTIME_DIR,PULSE_SERVER,PULSE_COOKIE,SDL_GAMECONTROLLERCONFIG_FILE,DEVICE,param_device,HOTKEY,ANALOGSTICKS,SDL_KMSDRM_ORIENTATION,SDL_KMSDRM_ROTATION"
+        RUN_CMD="$ESUDO --preserve-env=PATH,PYTHONPATH,PYSDL2_DLL_PATH,LD_LIBRARY_PATH,XDG_RUNTIME_DIR,PULSE_SERVER,PULSE_COOKIE,SDL_GAMECONTROLLERCONFIG_FILE,DEVICE,param_device,HOTKEY,ANALOGSTICKS,SDL_KMSDRM_ORIENTATION,SDL_KMSDRM_ROTATION,QWER_RG351V"
         # best effort: point root at the console user's pulse socket+cookie
         ORIG_UID="$(stat -c %u "$HOME" 2>/dev/null || echo 1000)"
         export PULSE_SERVER="unix:/run/user/$ORIG_UID/pulse/native"

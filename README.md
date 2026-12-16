@@ -1,8 +1,8 @@
-# QWER TUBE · RG351V v2.1.2
+# QWER TUBE · RG351V v2.1.4
 
 Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이언트입니다. [josepilas의 PilasTube](https://github.com/josepilas/PilasTube/tree/22ce00e8218e5b6b653f8c18e57153050e68eb4d) v0.3.9를 수정했습니다. 원작 소스와 저작권 고지는 유지하며 변경된 앱 소스도 [MPL-2.0](LICENSE)으로 배포합니다. YouTube 및 Google과 제휴하지 않습니다.
 
-**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v2.1.2)
+**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.4/RG351V-QWER-TUBE-v2.1.4.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v2.1.4)
 
 > RG351V / ROCKNIX 실기에서 영상 재생, 목록 및 재생 UI 개선, Auto 코덱 재생과 상주 추출을 확인했습니다. 전체 영상 호환성, 음성 싱크 및 새 설치 전체는 미검증입니다.
 
@@ -12,9 +12,9 @@ Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이�
 
 | GEN TUBE · 보라색과 노란색 | WIGE TUBE · 청록색과 라임색 |
 |:--:|:--:|
-| ![GEN TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.2/docs/gen.png) | ![WIGE TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.2/docs/wige.png) |
+| ![GEN TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.4/docs/gen.png) | ![WIGE TUBE](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v2.1.4/docs/wige.png) |
 
-[테마 선택 화면 보기](https://github.com/YeNa-929/rg351v-youtube/blob/v2.1.2/docs/theme.png) · 화면은 PC에서 SDL로 캡처했습니다.
+[테마 선택 화면 보기](https://github.com/YeNa-929/rg351v-youtube/blob/v2.1.4/docs/theme.png) · 화면은 PC에서 SDL로 캡처했습니다.
 
 ## 설치
 
@@ -41,10 +41,10 @@ $ip = Read-Host '게임기 IP 주소 입력 (RG351V 네트워크 설정에서 �
 같은 PowerShell 창에서 아래 명령어 전체를 복사하여 붙여 넣고 Enter를 누르세요. `$ip`에는 2단계에서 입력한 게임기 IP 주소가 자동으로 적용되므로 명령어를 수정할 필요가 없습니다.
 
 ```powershell
-ssh "root@$ip" 'set -e; tmp=$(mktemp -d /storage/qwer-install.XXXXXX); cd $tmp; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip.sha256; tr -d \\015 < RG351V-QWER-TUBE-v2.1.2.zip.sha256 | sha256sum -c -; mkdir -p /storage/roms/ports; unzip -o RG351V-QWER-TUBE-v2.1.2.zip -d /storage/roms/ports; echo \# ---- user overrides >> /storage/roms/ports/pilastube/device.txt; echo force_screen_width=640 >> /storage/roms/ports/pilastube/device.txt; echo force_screen_height=480 >> /storage/roms/ports/pilastube/device.txt; echo ui_scale=1.0 >> /storage/roms/ports/pilastube/device.txt; echo scale_mode=fit >> /storage/roms/ports/pilastube/device.txt; chmod +x /storage/roms/ports/QWER\ TUBE.sh /storage/roms/ports/pilastube/yt-dlp /storage/roms/ports/pilastube/qjs /storage/roms/ports/pilastube/ffmpeg-linux-arm64 /storage/roms/ports/pilastube/ffmpeg-linux-arm64.qwer-original; cd /storage; rm -f $tmp/RG351V-QWER-TUBE-v2.1.2.zip $tmp/RG351V-QWER-TUBE-v2.1.2.zip.sha256; rmdir $tmp; sync; echo INSTALL_COMPLETE'
+ssh "root@$ip" 'set -e; tmp=$(mktemp -d /storage/qwer-install.XXXXXX); cd $tmp; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.4/RG351V-QWER-TUBE-v2.1.4.zip; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.4/RG351V-QWER-TUBE-v2.1.4.zip.sha256; tr -d \\015 < RG351V-QWER-TUBE-v2.1.4.zip.sha256 | sha256sum -c -; mkdir -p /storage/roms/ports; unzip -o RG351V-QWER-TUBE-v2.1.4.zip -d /storage/roms/ports; chmod +x /storage/roms/ports/QWER\ TUBE.sh /storage/roms/ports/pilastube/yt-dlp /storage/roms/ports/pilastube/qjs /storage/roms/ports/pilastube/ffmpeg-linux-arm64 /storage/roms/ports/pilastube/ffmpeg-linux-arm64.qwer-original; cd /storage; rm -f $tmp/RG351V-QWER-TUBE-v2.1.4.zip $tmp/RG351V-QWER-TUBE-v2.1.4.zip.sha256; rmdir $tmp; sync; echo INSTALL_COMPLETE'
 ```
 
-처음 SSH 접속 시 연결 확인 질문이 나오면 본인 기기 주소가 맞는지 확인한 후 `yes`를 입력하세요. `password:`가 나오면 게임기의 SSH 비밀번호를 입력하고 Enter를 누르세요. 비밀번호 입력 중 화면에 글자가 나타나지 않는 것은 정상입니다. 설치 ZIP(74.4 MB)은 PC가 아니라 기기로 직접 내려받습니다. Windows CRLF 체크섬도 LF로 정규화해 검증하며, 검증에 실패하면 압축을 풀지 않습니다. RG351V의 실제 화면 크기인 640×480도 자동 설정합니다. 성공하면 다운로드한 ZIP과 체크섬만 삭제됩니다. 다른 포트 게임과 기존 개인 설정은 건드리지 않습니다. 실패한 경우 출력된 오류를 확인하세요(임시 다운로드가 `/storage/qwer-install.*`에 남을 수 있습니다).
+처음 SSH 접속 시 연결 확인 질문이 나오면 본인 기기 주소가 맞는지 확인한 후 `yes`를 입력하세요. `password:`가 나오면 게임기의 SSH 비밀번호를 입력하고 Enter를 누르세요. 비밀번호 입력 중 화면에 글자가 나타나지 않는 것은 정상입니다. 설치 ZIP(약 74 MB)은 PC가 아니라 기기로 직접 내려받습니다. Windows CRLF 체크섬도 LF로 정규화해 검증하며, 검증에 실패하면 압축을 풀지 않습니다. RG351V의 실제 화면 크기인 640×480도 자동 설정합니다. 성공하면 다운로드한 ZIP과 체크섬만 삭제됩니다. 다른 포트 게임과 기존 개인 설정은 유지합니다. 기존 자막 설정을 바꾸려면 앱의 설정 → 오디오 → 자막에서 끄기를 선택하세요. 실패한 경우 출력된 오류를 확인하세요(임시 다운로드가 `/storage/qwer-install.*`에 남을 수 있습니다).
 
 #### 4. 설치 완료 및 재부팅
 
@@ -104,7 +104,7 @@ ports/
 - 실행 환경은 ARM64 yt-dlp 단일 실행 파일, QuickJS, FFmpeg 및 상주 엔진용 Python zipapp으로 구성합니다. 중복 Node.js와 별도 onedir yt-dlp 런타임은 배포하지 않습니다. `runtime-manifest.json`에 파일별 SHA-256이 있습니다. 라이선스 고지는 유지합니다.
 - UI와 검색, 계정 화면은 한국어 중심이며 일부 고급 메뉴와 오류 문구는 영어입니다. [갈무리 2.40.3](https://github.com/quiple/galmuri)와 [나눔고딕](https://github.com/google/fonts/tree/main/ofl/nanumgothic)은 SIL OFL입니다. 폰트·PySDL2·각 실행 파일의 고지는 pilastube 폴더에 있습니다. [FFmpeg 빌드 소스](https://johnvansickle.com/ffmpeg/old-releases/), [FFmpeg 원본](https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz), [yt-dlp 배포판 라이선스](https://github.com/yt-dlp/yt-dlp#license)도 참고하세요.
 
-## v2.1.2 · 실기 최적화
+## v2.1.4 · 실기 최적화
 
 - 검은 화면 영역, 목록 스크롤 및 재생 중 UI 표시 개선.
 - visionOS 추출 경로와 상주 Python 엔진, 기존 추출 경로 및 메모리 내 캐시 유지. 재생 버튼을 누르기 전에는 영상 메타데이터를 선행 요청하지 않습니다.
@@ -116,6 +116,12 @@ ports/
 이 버전의 설치 ZIP에는 전체 실행 파일이 포함됩니다. 소스 재빌드용 런타임 ZIP을 별도로 설치할 필요는 없습니다.
 
 
+## v2.1.4 · 화면 및 자막 설정
+
+- RG351V LCD를 640×480으로 고정하고 640×960 가상 프레임버퍼를 패널 크기로 사용하지 않습니다.
+- 신규 설치의 자막은 기본 끄기입니다. 기존 자막 언어 옵션과 사용자 설정은 유지됩니다.
+- v2.1.2의 약 74 MB 런타임 및 재생 엔진은 바이트 단위로 동일합니다. 화면 및 자막 외의 기능은 변경하지 않았습니다. 실기 확인 전입니다.
+
 ## 경량 배포 변경 사항
 
 - 기존 2.1.0에 포함된 두 Node.js 사본과 추가 yt-dlp 런타임을 제거했습니다. 기존 번들 QuickJS와 단일 yt-dlp 실행 파일을 공유합니다.
@@ -124,7 +130,7 @@ ports/
 
 ## 문제 해결
 
-**화면 또는 UI가 잘리는 경우 (RG351V):** 일부 ROCKNIX 환경에서 프레임버퍼의 가상 크기 640×960을 실제 패널 크기로 잘못 읽습니다. v2.1.2 설치 ZIP을 SD 카드에 직접 푼 경우, 앱을 종료하고 `ports/pilastube/device.txt` 파일 맨 아래에 다음 줄을 추가한 뒤 실행하세요. SSH 자동 설치 명령은 이 설정을 이미 적용합니다.
+**화면 또는 UI가 잘리는 경우 (RG351V):** 일부 ROCKNIX 환경에서 프레임버퍼의 가상 크기 640×960을 실제 패널 크기로 잘못 읽습니다. 이 버전은 런처에서 RG351V의 640×480을 자동 적용합니다. 이전 버전에서 화면이 잘린 경우 앱을 종료하고 `ports/pilastube/device.txt` 파일 맨 아래에 다음 줄을 추가한 뒤 실행하세요.
 
 ```ini
 # ---- user overrides
@@ -134,7 +140,7 @@ ui_scale=1.0
 scale_mode=fit
 ```
 
-기존 설정 파일과 계정 정보는 삭제할 필요가 없습니다. `main` 소스에는 RG351V 화면 크기 자동 감지 수정도 반영되어 있지만, 기존 v2.1.2 ZIP 자체는 변경하지 않았습니다.
+기존 설정 파일과 계정 정보는 삭제할 필요가 없습니다. v2.1.4 설치 ZIP은 런처와 앱 소스 모두에 화면 수정이 포함됩니다. 실기에서 재확인이 필요합니다.
 
 |증상|확인할 내용|
 |---|---|
@@ -149,4 +155,4 @@ scale_mode=fit
 
 ## 소스와 테스트
 
-[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v2.1.2)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링, 테마 변경·취소·저장, 게임패드 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다. 런타임 ZIP을 내려받을 때 GitHub CLI가 필요합니다. 로컬 런타임 ZIP이 있다면 `python package.py dist /path/to/QWER-TUBE-runtime-v2.1.2.zip`으로 재빌드할 수 있습니다.
+[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v2.1.4)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링, 테마 변경·취소·저장, 게임패드 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다. 런타임 ZIP을 내려받을 때 GitHub CLI가 필요합니다. 로컬 런타임 ZIP이 있다면 `python package.py dist /path/to/QWER-TUBE-runtime-v2.1.2.zip`으로 재빌드할 수 있습니다.

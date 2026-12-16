@@ -52,7 +52,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PREFS_FILE = os.path.join(SCRIPT_DIR, "u_preferences.txt")
 
 APP_NAME = "QWER TUBE"
-APP_VERSION = "2.1.2"
+APP_VERSION = "2.1.4"
 
 # Use system trust roots, including for updates.
 # (Same behaviour as v1 of the app; only used for read-only public APIs.)
@@ -119,7 +119,7 @@ DEFAULT_PREFS = {
     "playback_mode": "Normal",
     "speed_memory": "On",
     "last_speed": "1.0",
-    "subtitles": "Auto",
+    "subtitles": "Off",
     "audio_lang": "Original",       # v3.6: audio track language
     "sleep_timer": "Off",
     "volume_boost": "Off",

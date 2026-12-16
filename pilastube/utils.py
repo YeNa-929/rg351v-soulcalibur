@@ -514,6 +514,8 @@ class DeviceProfile(object):
 
 def _is_rg351v():
     """RG351V has a 640x480 panel; fb0 virtual_size can be double-buffered."""
+    if os.environ.get("QWER_RG351V") == "1":
+        return True
     for name in (_probe_device_name(), os.environ.get("DEVICE", ""),
                  os.environ.get("param_device", "")):
         normalized = "".join(c for c in str(name).lower() if c.isalnum())
@@ -660,7 +662,7 @@ def _apply_geometry(geo):
     SCALE_MODE = geo["scale_mode"]
     FILL_SCALE_X = geo["fill_x"]
     FILL_SCALE_Y = geo["fill_y"]
-    for _mod_name in ("ui", "player", "auth", "PilasTube"):
+    for _mod_name in ("ui", "player", "auth", "PilasTube", "__main__"):
         _mod = sys.modules.get(_mod_name)
         if _mod is None:
             continue
