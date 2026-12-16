@@ -18,6 +18,25 @@ Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이�
 
 ## 설치
 
+### Windows PowerShell에서 SSH로 바로 설치 (SD 카드 분리 불필요)
+
+ROCKNIX의 SSH 서비스를 활성화하고, PC와 기기를 같은 네트워크에 연결합니다. QWER TUBE가 실행 중이면 종료하고 기존 설치가 있다면 먼저 백업하세요. Windows 기본 OpenSSH 클라이언트가 필요하며 Git, GitHub CLI, Python은 PC에 설치하지 않아도 됩니다. 기기에 인터넷 연결과 ZIP 압축 해제에 필요한 여유 공간이 있어야 합니다.
+
+```powershell
+$ip = Read-Host 'RG351V IP address'
+ssh "root@$ip" 'set -e; tmp=$(mktemp -d /storage/qwer-install.XXXXXX); cd $tmp; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip; curl -fL --retry 3 -O https://github.com/YeNa-929/rg351v-youtube/releases/download/v2.1.2/RG351V-QWER-TUBE-v2.1.2.zip.sha256; tr -d \\015 < RG351V-QWER-TUBE-v2.1.2.zip.sha256 | sha256sum -c -; mkdir -p /storage/roms/ports; unzip -o RG351V-QWER-TUBE-v2.1.2.zip -d /storage/roms/ports; chmod +x /storage/roms/ports/QWER\ TUBE.sh /storage/roms/ports/pilastube/yt-dlp /storage/roms/ports/pilastube/qjs /storage/roms/ports/pilastube/ffmpeg-linux-arm64 /storage/roms/ports/pilastube/ffmpeg-linux-arm64.qwer-original; cd /storage; rm -f $tmp/RG351V-QWER-TUBE-v2.1.2.zip $tmp/RG351V-QWER-TUBE-v2.1.2.zip.sha256; rmdir $tmp; sync; echo INSTALL_COMPLETE'
+```
+
+기기 IP와 SSH 비밀번호를 입력합니다. 설치 ZIP(74.4 MB)은 PC가 아니라 기기로 직접 내려받습니다. Windows CRLF 체크섬도 LF로 정규화해 검증하며, 검증에 실패하면 압축을 풀지 않습니다. 성공하면 다운로드한 ZIP과 체크섬만 삭제됩니다. 다른 포트 게임과 기존 개인 설정은 건드리지 않습니다. 실패한 경우 출력된 오류를 확인하세요(임시 다운로드가 `/storage/qwer-install.*`에 남을 수 있습니다).
+
+`INSTALL_COMPLETE`가 표시되면 다음 명령으로 재부팅한 뒤 Ports → QWER TUBE를 실행하세요.
+
+```powershell
+ssh "root@$ip" 'sync; reboot'
+```
+
+### SD 카드로 수동 설치
+
 **기존 버전 업데이트** — 기존 앱의 실행 스크립트만 SD 카드의 ports 폴더 밖으로 옮기세요. 설정과 기록이 있는 `pilastube` 폴더는 백업 후 유지하세요. 새 ZIP을 같은 위치에 덮어 풀고 게임 목록을 갱신하면 실행 항목이 하나만 남습니다.
 
 1. ROCKNIX에서 Wi-Fi와 날짜·시간을 확인하고 PortMaster를 설치 또는 업데이트한 뒤 한 번 실행하세요. 기기를 정상 종료하고 게임 SD 카드를 PC에 연결합니다.
