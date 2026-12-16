@@ -1,14 +1,14 @@
-# ROSA TUBE · RG351V v1.0.3
+# ROSA TUBE · RG351V v1.0.4
 
 Anbernic RG351V의 ROCKNIX와 PortMaster를 위한 비공식 YouTube 클라이언트입니다. [josepilas의 PilasTube](https://github.com/josepilas/PilasTube/tree/22ce00e8218e5b6b653f8c18e57153050e68eb4d) v0.3.9를 수정했습니다. 원작 소스와 저작권 고지는 유지하며 변경된 앱 소스도 [MPL-2.0](LICENSE)으로 배포합니다. YouTube 및 Google과 제휴하지 않습니다.
 
-**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v1.0.3/RG351V-PilasTube-v1.0.3.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v1.0.3)
+**[설치 ZIP 받기](https://github.com/YeNa-929/rg351v-youtube/releases/download/v1.0.4/RG351V-PilasTube-v1.0.4.zip)** · [릴리스와 체크섬](https://github.com/YeNa-929/rg351v-youtube/releases/tag/v1.0.4)
 
 > 실기 검증 전입니다. Windows의 SDL 가상 화면과 모의 입력으로 테스트했습니다. RG351V의 영상·소리, 물리 버튼, 속도, 발열, Wi-Fi 안정성, 종료 후 메뉴 복귀는 확인이 필요합니다.
 
-![ROSA TUBE 한글 자판](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v1.0.3/docs/keyboard.png)
+![ROSA TUBE 한글 자판](https://raw.githubusercontent.com/YeNa-929/rg351v-youtube/v1.0.4/docs/keyboard.png)
 
-PC에서 SDL 가상 화면을 캡처했습니다. Windows에서는 ARM64 실행 파일의 버전을 읽지 못해 unknown으로 표시됩니다. 썸네일 표시에는 SDL2_image의 PNG 및 JPEG 지원이 필요합니다.
+PC에서 SDL 가상 화면을 캡처했습니다. 상단에는 일반 상태 문구를 숨기고 오류만 표시합니다. 썸네일 표시에는 SDL2_image의 PNG 및 JPEG 지원이 필요합니다.
 
 ## 설치
 
@@ -57,7 +57,7 @@ ports/
 - 시스템에 Python 3.9 이상과 ssl·ctypes, glibc, zlib, SDL2 및 SDL2_ttf가 필요합니다. 썸네일에는 SDL2_image가 필요합니다. Python 및 SDL 네이티브 라이브러리는 포함하지 않습니다. 런처는 /storage/.config/PortMaster/control.txt를 먼저 확인합니다.
 - 포함된 ARM64 실행 파일은 [yt-dlp 2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12), [FFmpeg 7.0.2](https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1), [QuickJS-ng 0.18.0](https://github.com/quickjs-ng/quickjs/releases/tag/v0.18.0)입니다. 패키징 때 세 파일의 ELF 아키텍처와 SHA-256을 검증합니다. yt-dlp 자체 업데이트도 공식 SHA2-256SUMS와 대조합니다.
 - yt-dlp SHA-256은 13bfe554bc33a4c476a57f95484ddc3003a67d57381002ce2193005b84cbb81a 입니다.
-- UI와 검색, 계정 화면은 한국어 중심이며 일부 고급 메뉴와 오류 문구는 영어입니다. [Pretendard SemiBold](https://github.com/orioncactus/pretendard)와 [나눔고딕](https://github.com/google/fonts/tree/main/ofl/nanumgothic)은 SIL OFL입니다. 폰트·PySDL2·각 실행 파일의 고지는 pilastube 폴더에 있습니다. [FFmpeg 빌드 소스](https://johnvansickle.com/ffmpeg/old-releases/), [FFmpeg 원본](https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz), [yt-dlp 배포판 라이선스](https://github.com/yt-dlp/yt-dlp#license)도 참고하세요.
+- UI와 검색, 계정 화면은 한국어 중심이며 일부 고급 메뉴와 오류 문구는 영어입니다. [갈무리 2.40.3](https://github.com/quiple/galmuri)와 [나눔고딕](https://github.com/google/fonts/tree/main/ofl/nanumgothic)은 SIL OFL입니다. 폰트·PySDL2·각 실행 파일의 고지는 pilastube 폴더에 있습니다. [FFmpeg 빌드 소스](https://johnvansickle.com/ffmpeg/old-releases/), [FFmpeg 원본](https://ffmpeg.org/releases/ffmpeg-7.0.2.tar.xz), [yt-dlp 배포판 라이선스](https://github.com/yt-dlp/yt-dlp#license)도 참고하세요.
 
 ## 문제 해결
 
@@ -74,4 +74,4 @@ ports/
 
 ## 소스와 테스트
 
-[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v1.0.3)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링과 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다.
+[수정 소스](https://github.com/YeNa-929/rg351v-youtube/tree/v1.0.4)에서 python tests.py로 한글 조합·화질 제한·음성 트랙·패드 매핑을 검사합니다. SDL2와 SDL2_ttf가 있는 환경에서 python tests.py --sdl로 가상 렌더링과 입력을 테스트합니다. python package.py는 Git HEAD에서 설치 ZIP과 SHA-256 파일을 생성합니다. Python 앱이므로 별도 네이티브 컴파일은 필요 없습니다.

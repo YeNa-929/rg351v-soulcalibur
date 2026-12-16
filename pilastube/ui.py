@@ -116,7 +116,7 @@ class UIMixin(object):
     # ------------------------------------------------------------------ setup
     def _find_font(self):
         paths = [
-            os.path.join(SCRIPT_DIR, "Pretendard-SemiBold.otf"),
+            os.path.join(SCRIPT_DIR, "Galmuri14.ttf"),
             os.path.join(SCRIPT_DIR, "NanumGothic.ttf"),
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
             "/usr/share/fonts/TTF/DejaVuSans.ttf",
@@ -281,7 +281,7 @@ class UIMixin(object):
         return 3
 
     def _typeface(self, text, font):
-        # Prefer Pretendard. Use Nanum for rare syllables and
+        # Prefer Galmuri. Use Nanum for rare syllables and
         # intermediate IME states. Measure and render with the same face.
         alt = getattr(self, "alt_fonts", {}).get(id(font))
         if not alt or text.isascii():
@@ -666,15 +666,11 @@ class UIMixin(object):
     def render_header(self):
         self.draw_rect(0, 0, SCREEN_WIDTH, 50, self.C.BG_PRIMARY)
         self.draw_rosa()
-        # status (top-right, coloured)
-        if self.status:
-            color = self.C.STATUS_SUCCESS
-            if self.status_type == "loading":
-                color = self.C.STATUS_LOADING
-            elif self.status_type == "error":
-                color = self.C.STATUS_ERROR
-            self.draw_text(self.status[:26], SCREEN_WIDTH - 12 - self.measure(self.status[:26], self.font_tiny),
-                           6, color, self.font_tiny)
+        # Keep routine startup and activity diagnostics out of the header.
+        if self.status and self.status_type == "error":
+            msg = self.status[:26]
+            self.draw_text(msg, SCREEN_WIDTH - 12 - self.measure(msg, self.font_tiny),
+                           6, self.C.STATUS_ERROR, self.font_tiny)
 
         # queue badge
         if self.queue:
@@ -799,7 +795,7 @@ class UIMixin(object):
 
             label_color = self.C.TEXT_PRIMARY if active else self.C.TEXT_TERTIARY
             self.draw_text_centered(label, cx, nav_y + 31,
-                           label_color, self.font_tiny)
+                           label_color, self.font_small)
 
     # ------------------------------------------------------------- content
     def render_content(self):

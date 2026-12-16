@@ -357,17 +357,24 @@ class PilasTubeApp(auth.AuthMixin, player.PlayerMixin, ui.UIMixin):
         if font_path:
             def _fsize(n):
                 return max(8, int(round(n * UI_SCALE)))
-            self.font = ttf.TTF_OpenFont(font_path.encode(), _fsize(18))
-            self.font_large = ttf.TTF_OpenFont(font_path.encode(), _fsize(24))
-            self.font_small = ttf.TTF_OpenFont(font_path.encode(), _fsize(14))
-            self.font_tiny = ttf.TTF_OpenFont(font_path.encode(), _fsize(14))
+            # Integer pixel grids for Galmuri14 (15px) and Galmuri11 (12px).
+            def pixel_font(name, size):
+                path = os.path.join(SCRIPT_DIR, name)
+                return (ttf.TTF_OpenFont(path.encode(), _fsize(size)) or
+                        ttf.TTF_OpenFont(font_path.encode(), _fsize(size)))
+            self.font = pixel_font("Galmuri14.ttf", 15)
+            if self.font:
+                ttf.TTF_SetFontStyle(self.font, ttf.TTF_STYLE_BOLD)
+            self.font_large = pixel_font("Galmuri11-Bold.ttf", 24)
+            self.font_small = pixel_font("Galmuri11-Bold.ttf", 12)
+            self.font_tiny = pixel_font("Galmuri11.ttf", 12)
             fallback = os.path.join(SCRIPT_DIR, "NanumGothic.ttf").encode()
             self.alt_fonts = {id(f): ttf.TTF_OpenFont(fallback, _fsize(size))
-                              for f, size in [(self.font,18),(self.font_large,24),
-                                              (self.font_small,14),(self.font_tiny,14)]}
+                              for f, size in [(self.font,15),(self.font_large,24),
+                                              (self.font_small,12),(self.font_tiny,12)]}
             self.glyphs = {}
         if self.font:
-            LOG("ttf fonts opened (design 18/24/14/14 x scale %.2f)" %
+            LOG("ttf fonts opened (design 15/24/12/12 x scale %.2f)" %
                 UI_SCALE, "SDL")
         else:
             LOG("WARN: no font loaded - UI text will be invisible", "SDL")

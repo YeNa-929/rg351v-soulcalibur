@@ -52,7 +52,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PREFS_FILE = os.path.join(SCRIPT_DIR, "u_preferences.txt")
 
 APP_NAME = "PilasTube"
-APP_VERSION = "1.0.3"
+APP_VERSION = "1.0.4"
 
 # Use system trust roots, including for updates.
 # (Same behaviour as v1 of the app; only used for read-only public APIs.)
