@@ -611,13 +611,54 @@ class UIMixin(object):
             self.wifi_connected = connected
             self.need_redraw = True
 
+    @staticmethod
+    @lru_cache(maxsize=1)
+    def _rosa_pixels():
+        # Original 20 x 20 pixel portrait. Batch each colour once at 2x.
+        art = (
+            "..........dd........",
+            ".........dpd........",
+            "......ddddd...dd..dd",
+            "....ddpppppdddrwddrd",
+            "...dpppppppppdrerrrd",
+            "..dpphhhhpppppdrerd.",
+            "..dphppppppppppdrpd.",
+            ".dppppppppppppppppd.",
+            ".dppspppppspppspppd.",
+            ".dppspfpspfpsffpspd.",
+            ".dpsffpsffffsfffspd.",
+            ".dpsfdddfffffdddfpd.",
+            "dppsfwdwfffffwdwfsd.",
+            "dpsffdedfffffdedffsd",
+            "dpsfbbeffffffebbffsd",
+            "dppsfbbffrrfffbbfspd",
+            ".dppdsfffffffffsdppd",
+            ".dsd..ddfffffdd..dsd",
+            "..d...dwwrrrwwd...d.",
+            ".....dsswrerwssd....",
+        )
+        palette = dict(d=(67,32,65), p=(255,134,171), h=(255,203,216),
+                       s=(194,67,114), f=(255,228,208), b=(255,155,152),
+                       r=(246,41,82), e=(149,79,163), w=(255,255,255))
+        groups = []
+        for key, rgb in palette.items():
+            pixels = [SDL_Rect(32+2*x, 4+2*y, 2, 2) for y,row in enumerate(art)
+                      for x,c in enumerate(row) if c == key]
+            groups.append((rgb,(SDL_Rect * len(pixels))(*pixels)))
+        return groups
+
+    def draw_rosa(self):
+        for rgb, rects in self._rosa_pixels():
+            SDL_SetRenderDrawColor(self.renderer, *rgb, 255)
+            SDL_RenderFillRects(self.renderer, rects, len(rects))
+
     def render_header(self):
         self.draw_rect(0, 0, SCREEN_WIDTH, 50, self.C.BG_PRIMARY)
         # v2.2: WiFi signal indicator in the top-left corner (v3.6: red
         # when the watchdog says the INTERNET is down, interface or not)
         self.draw_wifi_icon(10, 17)
         # PilasTube mark + wordmark
-        self.draw_logo(36, 12, 34, 24)
+        self.draw_rosa()
         w1 = self.draw_text("ROSA ", 78, 13, self.C.TEXT_PRIMARY,
                             self.font_large)
         self.draw_text("TUBE", 78 + w1 + 1, 13, self.C.YT_RED,

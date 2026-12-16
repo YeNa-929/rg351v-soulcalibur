@@ -7,7 +7,7 @@ import sys
 
 output = Path(sys.argv[1] if len(sys.argv)>1 else ".")
 output.mkdir(parents=True, exist_ok=True)
-target = output / "RG351V-PilasTube-v1.0.0.zip"
+target = output / "RG351V-PilasTube-v1.0.1.zip"
 tools = {
     "yt-dlp": "13bfe554bc33a4c476a57f95484ddc3003a67d57381002ce2193005b84cbb81a",
     "ffmpeg-linux-arm64": "6bb182d0d75d23028db82e9e4f723ca69b853d055698486e6984ddb2c06fb8ce",
