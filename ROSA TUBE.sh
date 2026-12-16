@@ -208,7 +208,7 @@ for NEED in PilasTube.py player.py ui.py auth.py utils.py yt_extras.py rg351v.py
         LOG "FATAL: $APP_DIR/$NEED not found - bad install layout"
         SLOG "Failed to start: app folder incomplete"
         pm_tty_message "PilasTube failed." \
-                       "pilastube/$NEED missing next to PilasTube.sh"
+                       "pilastube/$NEED missing next to ROSA TUBE.sh"
         exit 1
     fi
 done
