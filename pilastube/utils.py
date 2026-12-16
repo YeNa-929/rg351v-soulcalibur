@@ -512,6 +512,16 @@ class DeviceProfile(object):
                 pass
 
 
+def _is_rg351v():
+    """RG351V has a 640x480 panel; fb0 virtual_size can be double-buffered."""
+    for name in (_probe_device_name(), os.environ.get("DEVICE", ""),
+                 os.environ.get("param_device", "")):
+        normalized = "".join(c for c in str(name).lower() if c.isalnum())
+        if "rg351v" in normalized:
+            return True
+    return False
+
+
 def _detect_native_size():
     """(w, h, source) - framebuffer sysfs, then 640x480 default.
 
@@ -532,6 +542,8 @@ def _detect_native_size():
                     return _w, _h, "mock"
     except Exception:
         pass
+    if _is_rg351v():
+        return 640, 480, "rg351v-panel"
     fb = _probe_fb_size()
     if fb:
         return fb[0], fb[1], "fb"
@@ -691,12 +703,12 @@ def refresh_geometry(sdl_w, sdl_h):
         return False
     if not (320 <= sdl_w <= 4096 and 240 <= sdl_h <= 4096):
         return False
+    if _is_rg351v():
+        return False  # keep the RG351V panel geometry, not virtual buffers
     if sdl_w == NATIVE_WIDTH and sdl_h == NATIVE_HEIGHT:
         return False
     prof = DeviceProfile.load(DEVICE_FILE)
     scale_mode, fw, fh, pinned = _read_profile_overrides(prof, DEVICE_FILE)
-    if (native_w, native_h) == (640, 480):
-        fw, fh, scale_mode, pinned = 640, 480, "fit", 1.0
     if fw and fh:
         # the user forced a window size - the SDL mode never wins
         return False
